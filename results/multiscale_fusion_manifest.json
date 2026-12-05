@@ -1,0 +1,63 @@
+{
+  "dom": "REDACTED_STUDY_SITE_DOM",
+  "model": "REDACTED_SEGMENTATION_CHECKPOINT",
+  "output": "CURRENT_FROZEN_2D_OUTPUT",
+  "raw_cache": "REDACTED_RAW_PREDICTION_CACHE",
+  "config": {
+    "gsd_m_per_px": 0.01,
+    "confidence_threshold": 0.25,
+    "nms_iou_threshold": 0.7,
+    "max_detections_per_tile": 1000,
+    "tile_overlap_ratio": 0.2,
+    "min_global_mask_iou": 0.3,
+    "fragment_containment_threshold": 0.8,
+    "edge_bridge_overlap_iou": 0.93,
+    "edge_bridge_containment": 0.65,
+    "same_scale": "conditional_union",
+    "duplicate_match_mode": "global_or_containment_edge",
+    "cross_scale_boundary_union": true,
+    "use_cascade": true
+  },
+  "per_scale": [
+    {
+      "scale": "coarse",
+      "raw": 54831,
+      "same_scale_complete": 33932,
+      "raw_area_px": 90774318,
+      "completed_area_px": 56822316
+    },
+    {
+      "scale": "medium",
+      "raw": 102824,
+      "same_scale_complete": 62607,
+      "raw_area_px": 91962467,
+      "completed_area_px": 60006101
+    },
+    {
+      "scale": "fine",
+      "raw": 179286,
+      "same_scale_complete": 108908,
+      "raw_area_px": 71631953,
+      "completed_area_px": 50344217
+    }
+  ],
+  "cascade": {
+    "input": 205447,
+    "final": 113082,
+    "input_by_scale": {
+      "coarse": 33932,
+      "medium": 62607,
+      "fine": 108908
+    },
+    "final_by_scale": {
+      "coarse": 7802,
+      "medium": 16589,
+      "fine": 88691
+    },
+    "final_mask_area_px": 68751117
+  },
+  "final": 113082,
+  "cross_scale_boundary_union_count": 58,
+  "same_scale_extension_example_count": 67,
+  "elapsed_min": 2.96
+}

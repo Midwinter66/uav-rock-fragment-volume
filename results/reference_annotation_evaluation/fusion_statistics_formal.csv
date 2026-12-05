@@ -1,0 +1,7 @@
+﻿image_id,variant,scales,within_total,final
+far_scale_id81_x819_y8190_crop1024,full_confidence_floor,"{""coarse"": {""raw"": 1000, ""within"": 863, ""tiles"": 1}, ""medium"": {""raw"": 8667, ""within"": 3202, ""tiles"": 9}, ""fine"": {""raw"": 24514, ""within"": 6005, ""tiles"": 25}}",10070,6970
+far_scale_id81_x819_y8190_crop1024,operating_confidence_0.25,"{""coarse"": {""raw"": 404, ""within"": 391, ""tiles"": 1}, ""medium"": {""raw"": 919, ""within"": 666, ""tiles"": 9}, ""fine"": {""raw"": 1605, ""within"": 1092, ""tiles"": 25}}",2149,1271
+far_scale_id91_x2457_y9009_crop1024,full_confidence_floor,"{""coarse"": {""raw"": 1000, ""within"": 789, ""tiles"": 1}, ""medium"": {""raw"": 8986, ""within"": 2074, ""tiles"": 9}, ""fine"": {""raw"": 23815, ""within"": 4301, ""tiles"": 25}}",7164,5126
+far_scale_id91_x2457_y9009_crop1024,operating_confidence_0.25,"{""coarse"": {""raw"": 507, ""within"": 480, ""tiles"": 1}, ""medium"": {""raw"": 1080, ""within"": 745, ""tiles"": 9}, ""fine"": {""raw"": 1673, ""within"": 1067, ""tiles"": 25}}",2292,1205
+far_scale_id188_x3276_y18837_crop1024,full_confidence_floor,"{""coarse"": {""raw"": 998, ""within"": 846, ""tiles"": 1}, ""medium"": {""raw"": 8602, ""within"": 2417, ""tiles"": 9}, ""fine"": {""raw"": 24317, ""within"": 4414, ""tiles"": 25}}",7677,5488
+far_scale_id188_x3276_y18837_crop1024,operating_confidence_0.25,"{""coarse"": {""raw"": 548, ""within"": 518, ""tiles"": 1}, ""medium"": {""raw"": 1250, ""within"": 890, ""tiles"": 9}, ""fine"": {""raw"": 2098, ""within"": 1350, ""tiles"": 25}}",2758,1502

@@ -1,0 +1,276 @@
+{
+  "method": "mask-interior surface + robust local plane from unmasked exterior points",
+  "source_inventory": {
+    "n_2d_instances": 113082,
+    "frozen_2d_directory": "output\\dom2_cascade_maxdet1000_20261019",
+    "dom_crs": "EPSG:4536",
+    "dom_width": 8783,
+    "dom_height": 21713,
+    "dom_gsd_m": 0.01,
+    "point_count": 146721392,
+    "point_cloud_files": [
+      {
+        "path": "docs\\data\\pointcloud2\\Data\\BlockB.laz",
+        "size_bytes": 475771678,
+        "modified_local": "2026-07-21T20:08:42.755349"
+      },
+      {
+        "path": "docs\\data\\pointcloud2\\Data\\BlockY.laz",
+        "size_bytes": 658321933,
+        "modified_local": "2026-07-21T20:08:46.284507"
+      }
+    ],
+    "instances_file": {
+      "path": "output\\dom2_cascade_maxdet1000_20261019\\rock_instances.json",
+      "size_bytes": 35859176,
+      "modified_local": "2026-10-19T10:16:12.116591"
+    },
+    "masks_file": {
+      "path": "output\\dom2_cascade_maxdet1000_20261019\\rock_masks.npz",
+      "size_bytes": 30248343,
+      "modified_local": "2026-10-19T10:16:18.412348"
+    },
+    "dom_file": {
+      "path": "docs\\data\\dom2\\DOM.tif",
+      "size_bytes": 572246536,
+      "modified_local": "2026-07-14T19:44:29.308603"
+    },
+    "model_file": {
+      "path": "models/volume_correction/lightgbm_current.txt",
+      "size_bytes": 369420,
+      "modified_local": "2026-10-25T21:03:23.414853"
+    }
+  },
+  "mask_audit": {
+    "mask_count": 113082,
+    "total_mask_pixels_with_overlap": 68751117,
+    "pixels_covered_by_multiple_masks": 5059359,
+    "masks_outside_dom": 0,
+    "area_mismatches": 0
+  },
+  "parameters": {
+    "FED_gate_boundary_m": 0.2,
+    "small_FED_policy": "retain 2D candidate; do not apply hard 3D gate",
+    "large_FED_policy": "reject only if mask-interior P90(relative height) < 0.12 m AND fraction with relative height >= 0.08 m < 0.20",
+    "mask_height_points": "unique pixel ownership only; points inside final mask",
+    "ground_points": "outside the union of all final masks, 0.05--0.50 m from target mask",
+    "ground_surface_model": "P10 elevation per 0.10 m horizontal cell, robust Huber plane fit",
+    "minimum_mask_points_for_large_gate": 30,
+    "minimum_ground_cells": 12,
+    "minimum_ground_quadrants": 3,
+    "minimum_ground_cells_per_quadrant": 2,
+    "volume_grid_resolution_m": 0.01,
+    "minimum_mask_point_coverage_for_volume": 0.5,
+    "missing_surface_cells": "nearest observed mask-interior cell",
+    "volume_model": "LightGBM_4feat (scale-recalibrated 10 mm training grid)",
+    "volume_model_features": [
+      "H_std_norm",
+      "fill_ratio",
+      "solidity",
+      "compactness"
+    ],
+    "excluded_3d_constraint": "no point-count or Z-range hard rejection"
+  },
+  "uncertainty_model_validation": {
+    "n": 69,
+    "mean_relative_residual": 0.013332530639599481,
+    "sd_relative_residual": 0.07314629784983957,
+    "rmse_relative_residual": 0.07382814849619906
+  },
+  "uncertainty_assumptions": {
+    "sigma_z_type_b_m": 0.01,
+    "sigma_z_note": "Scenario inherited from the prior budget; not independently confirmed as OSGB vertical accuracy. Sensitivity at 5, 10, and 20 mm is reported.",
+    "sigma_xy_type_b_m": 0.005,
+    "sigma_xy_note": "Assumed half-pixel horizontal standard uncertainty.",
+    "local_ground": "Type A-style fit covariance from robust local-plane residuals; conditional on a planar local-ground model.",
+    "model_correction": "External held-out residual from the 69-object test set; common model uncertainty retained at aggregate level.",
+    "not_included": [
+      "uncertainty from false-positive or missed 2D detections",
+      "unobserved terrain relief beneath each rock",
+      "interpolation error for masked surface cells beyond the coverage screen",
+      "uncalibrated domain-transfer bias"
+    ],
+    "coverage_factor": 2.0,
+    "coverage_level": "approximately 95% under a normal approximation"
+  },
+  "gate_status_counts": {
+    "large_retained_3d_supported": 24513,
+    "large_retained_unresolved": 1347,
+    "large_rejected_ground_like": 11840,
+    "small_retained_not_gated": 75382
+  },
+  "volume_status_counts": {
+    "insufficient_mask_point_coverage": 11279,
+    "no_valid_local_ground": 1923,
+    "insufficient_mask_surface_points": 3336,
+    "excluded_by_ground_gate": 11840,
+    "no_positive_relief": 15271
+  },
+  "legacy_transition": {
+    "accepted->large_retained_3d_supported": 23219,
+    "rejected->large_retained_unresolved": 248,
+    "accepted->large_retained_unresolved": 1099,
+    "accepted->large_rejected_ground_like": 10506,
+    "accepted->small_retained_not_gated": 58948,
+    "rejected->large_rejected_ground_like": 1334,
+    "rejected->small_retained_not_gated": 16434,
+    "rejected->large_retained_3d_supported": 1294
+  },
+  "by_size_bin": {
+    "FED>=1.0m": {
+      "n": 1025,
+      "large_retained_3d_supported": 1004,
+      "large_rejected_ground_like": 12,
+      "large_retained_unresolved": 9
+    },
+    "0.2-0.5m": {
+      "n": 30508,
+      "large_retained_3d_supported": 17721,
+      "large_retained_unresolved": 1275,
+      "large_rejected_ground_like": 11512
+    },
+    "0.5-1.0m": {
+      "n": 6167,
+      "large_retained_3d_supported": 5788,
+      "large_rejected_ground_like": 316,
+      "large_retained_unresolved": 63
+    },
+    "0.1-0.2m": {
+      "n": 55507,
+      "small_retained_not_gated": 55507
+    },
+    "FED<0.1m": {
+      "n": 19875,
+      "small_retained_not_gated": 19875
+    }
+  },
+  "volume_by_size_bin": {
+    "FED>=1.0m": {
+      "n": 908,
+      "V_2_5D_m3": 701.3761404264746,
+      "V_est_m3": 481.9374081171791
+    },
+    "0.2-0.5m": {
+      "n": 16261,
+      "V_2_5D_m3": 207.73484642923103,
+      "V_est_m3": 141.6723157790377
+    },
+    "0.5-1.0m": {
+      "n": 5451,
+      "V_2_5D_m3": 571.5785816944891,
+      "V_est_m3": 391.1948597484143
+    },
+    "0.1-0.2m": {
+      "n": 36601,
+      "V_2_5D_m3": 29.20716107979414,
+      "V_est_m3": 19.632419109182806
+    },
+    "FED<0.1m": {
+      "n": 10212,
+      "V_2_5D_m3": 2.227783899497138,
+      "V_est_m3": 1.4643928920991287
+    }
+  },
+  "uncertainty": {
+    "primary_sigma_z_scenario": "sigma_z_10mm",
+    "scenarios": {
+      "sigma_z_5mm": {
+        "sigma_z_type_b_m": 0.005,
+        "model_residual_sd_relative": 0.07314629784983957,
+        "model_residual_rmse_relative": 0.07382814849619906,
+        "components_independent_between_objects_m3": {
+          "vertical_type_b": 0.19180534757807408,
+          "local_ground_fit": 0.5674530419461844,
+          "mask_boundary_type_b": 0.5317670495357277,
+          "shape_model_external_test": 76.47868206516625
+        },
+        "components_fully_correlated_between_objects_m3": {
+          "vertical_type_b": 17.88450649227655,
+          "local_ground_fit": 45.28395545426037,
+          "mask_boundary_type_b": 43.5906423286355,
+          "shape_model_external_test": 76.47868206516625
+        },
+        "independent_scenario": {
+          "u_c_m3": 76.48287637678075,
+          "u_c_relative": 0.07383219744490414,
+          "U_k2_m3": 152.9657527535615,
+          "U_k2_relative": 0.1476643948898083
+        },
+        "fully_correlated_geometry_scenario": {
+          "u_c_m3": 100.5963473646212,
+          "u_c_relative": 0.09710996412153369,
+          "U_k2_m3": 201.1926947292424,
+          "U_k2_relative": 0.19421992824306739
+        }
+      },
+      "sigma_z_10mm": {
+        "sigma_z_type_b_m": 0.01,
+        "model_residual_sd_relative": 0.07314629784983957,
+        "model_residual_rmse_relative": 0.07382814849619906,
+        "components_independent_between_objects_m3": {
+          "vertical_type_b": 0.38361069515614815,
+          "local_ground_fit": 0.5674530419461844,
+          "mask_boundary_type_b": 0.5317670495357277,
+          "shape_model_external_test": 76.47868206516625
+        },
+        "components_fully_correlated_between_objects_m3": {
+          "vertical_type_b": 35.7690129845531,
+          "local_ground_fit": 45.28395545426037,
+          "mask_boundary_type_b": 43.5906423286355,
+          "shape_model_external_test": 76.47868206516625
+        },
+        "independent_scenario": {
+          "u_c_m3": 76.48359789353536,
+          "u_c_relative": 0.07383289395594048,
+          "U_k2_m3": 152.96719578707072,
+          "U_k2_relative": 0.14766578791188095
+        },
+        "fully_correlated_geometry_scenario": {
+          "u_c_m3": 105.2577399554084,
+          "u_c_relative": 0.10160980610493087,
+          "U_k2_m3": 210.5154799108168,
+          "U_k2_relative": 0.20321961220986173
+        }
+      },
+      "sigma_z_20mm": {
+        "sigma_z_type_b_m": 0.02,
+        "model_residual_sd_relative": 0.07314629784983957,
+        "model_residual_rmse_relative": 0.07382814849619906,
+        "components_independent_between_objects_m3": {
+          "vertical_type_b": 0.7672213903122963,
+          "local_ground_fit": 0.5674530419461844,
+          "mask_boundary_type_b": 0.5317670495357277,
+          "shape_model_external_test": 76.47868206516625
+        },
+        "components_fully_correlated_between_objects_m3": {
+          "vertical_type_b": 71.5380259691062,
+          "local_ground_fit": 45.28395545426037,
+          "mask_boundary_type_b": 43.5906423286355,
+          "shape_model_external_test": 76.47868206516625
+        },
+        "independent_scenario": {
+          "u_c_m3": 76.48648389249124,
+          "u_c_relative": 0.07383567993438206,
+          "U_k2_m3": 152.97296778498247,
+          "U_k2_relative": 0.14767135986876412
+        },
+        "fully_correlated_geometry_scenario": {
+          "u_c_m3": 122.1370488025143,
+          "u_c_relative": 0.11790412612231167,
+          "U_k2_m3": 244.2740976050286,
+          "U_k2_relative": 0.23580825224462335
+        }
+      }
+    },
+    "interpretation": "Conditional uncertainty for volume-estimable retained candidates; independent and fully correlated between-object geometry scenarios are both shown because spatial covariance is not measured."
+  },
+  "overall": {
+    "n_2d_candidates": 113082,
+    "n_small_FED_exempt": 75382,
+    "n_large_FED_gated": 37700,
+    "n_volume_estimable": 69433,
+    "volume_completion_rate_of_2d_candidates": 0.6140057657275252,
+    "sum_V_2_5D_m3": 1512.1245135295055,
+    "sum_V_est_m3": 1035.9013956459173
+  }
+}

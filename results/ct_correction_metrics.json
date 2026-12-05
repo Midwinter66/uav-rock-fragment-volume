@@ -1,0 +1,99 @@
+{
+  "created_at": "2026-10-25T21:03:23",
+  "data_dir": "REDACTED_EXTERNAL_CT_DATASET_CURRENT",
+  "features": [
+    "H_std_norm",
+    "fill_ratio",
+    "solidity",
+    "compactness"
+  ],
+  "seed": 42,
+  "split_counts": {
+    "train": 326,
+    "validation": 70,
+    "test": 69
+  },
+  "constant_k_train_mean": 0.6590732418068522,
+  "lgbm_best_iteration": 359,
+  "lgbm_params": {
+    "objective": "regression",
+    "metric": "mae",
+    "num_leaves": 12,
+    "learning_rate": 0.02,
+    "verbosity": -1,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "bagging_freq": 1,
+    "colsample_bytree": 0.9,
+    "min_child_samples": 8,
+    "reg_alpha": 0.2,
+    "reg_lambda": 0.5,
+    "min_gain_to_split": 0.0001,
+    "seed": 42,
+    "feature_fraction_seed": 42,
+    "bagging_seed": 42,
+    "data_random_seed": 42
+  },
+  "results": {
+    "LightGBM_4feat": {
+      "ratio_metrics": {
+        "mae": 0.038914354497798474,
+        "rmse": 0.04647878911818205,
+        "mape": 6.075634470142825,
+        "r2": 0.3154366522412526,
+        "n_samples": 69
+      },
+      "volume_metrics": {
+        "mae": 92971.55811870028,
+        "rmse": 151461.5111079578,
+        "mape": 6.0756344701524085,
+        "r2": 0.9855686949038172,
+        "n_samples": 69
+      },
+      "paired_vs_constant": {
+        "paired_t_p": 0.034203078917840746,
+        "wilcoxon_p": 0.0297542111317302,
+        "cohens_d_paired": 0.2601801160675986,
+        "improved_n": 43,
+        "n": 69,
+        "improved_fraction": 0.6231884057971014
+      },
+      "pred_summary": {
+        "min": 0.6011562816777718,
+        "mean": 0.6613744104932929,
+        "median": 0.6660552877981134,
+        "max": 0.7209231920604038
+      }
+    },
+    "Raw_2.5D": {
+      "volume_metrics": {
+        "mae": 801578.7455588748,
+        "rmse": 1127535.8575504536,
+        "mape": 53.593749410338035,
+        "r2": 0.20023616491268925,
+        "n_samples": 69
+      }
+    },
+    "Constant_correction": {
+      "volume_metrics": {
+        "mae": 120035.48788180172,
+        "rmse": 217203.9445379103,
+        "mape": 7.224677307138072,
+        "r2": 0.9703218754201139,
+        "n_samples": 69
+      }
+    }
+  },
+  "lgbm_gain": {
+    "H_std_norm": 9.327442934423743,
+    "fill_ratio": 1.6139389887830475,
+    "solidity": 0.26239666388573823,
+    "compactness": 2.2557083696010523
+  },
+  "lgbm_split": {
+    "H_std_norm": 842,
+    "fill_ratio": 1084,
+    "solidity": 141,
+    "compactness": 1271
+  }
+}
