@@ -1,8 +1,22 @@
 # Physical-Scale-Driven Multiscale Instance Segmentation and Conditional Volume Estimation of Blast Muckpile Rock Fragments
 
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white" alt="Python 3.10">
+  <img src="https://img.shields.io/badge/Segmentation-YOLO11m--seg-287f8c" alt="YOLO11m-seg">
+  <img src="https://img.shields.io/badge/Correction-LightGBM-365b6b" alt="LightGBM">
+  <img src="https://img.shields.io/badge/Status-Manuscript%20Review-555555" alt="Manuscript Review">
+</p>
+
 This repository contains the code and small result summaries associated with the manuscript on measuring rock-block size and conditional volume from UAV-derived digital orthophotos (DOMs) and registered photogrammetric point clouds.
 
 The workflow combines physical-scale tiling, instance consolidation, 2D–3D geometric screening, mask-constrained 2.5D visible-volume estimation, and shape-conditioned volume correction with an external CT reference set.
+
+<p align="center">
+  <img src="docs/assets/workflow_overview.png" alt="Data support and six-stage regional rock-fragment measurement workflow" width="100%">
+</p>
+<p align="center">
+  <em>Overview of the data architecture and six-stage physical-scale-driven rock-fragment measurement workflow (adapted from the associated manuscript).</em>
+</p>
 
 > **Release status.** This repository accompanies the manuscript and holds the curated code and compact result snapshots from the current result chain. Large raw imagery, point clouds, external UAV training data, CT meshes, and the YOLO checkpoint are intentionally not included until redistribution permissions and a repository/data-archive route are confirmed.
 
@@ -16,6 +30,9 @@ uav-rock-fragment-volume/
 ├── LICENSE_STATUS.md
 ├── requirements.txt
 ├── environment.yml
+├── docs/
+│   └── assets/
+│       └── workflow_overview.png
 ├── configs/
 │   └── current_experiment.yaml
 ├── src/
