@@ -1,65 +1,171 @@
 {
+  "total_elapsed_s": 370.79,
   "overall": [
     {
       "method": "Single-scale YOLO11-seg (conf≥0.25)",
-      "pred": 1459,
-      "tp": 853,
-      "fp": 606,
-      "fn": 35,
-      "precision": 0.5846470185058259,
-      "recall": 0.9605855855855856,
-      "f1": 0.7268853855986365,
-      "ap50_fixed_curve": 0.8783997189196592
+      "gt": 888,
+      "pred": 1472,
+      "tp": 855,
+      "fn": 33,
+      "recall": 0.9628378378378378
     },
     {
       "method": "Formal physical-scale multi-scale + cascade (conf≥0.25 before fusion)",
-      "pred": 3978,
-      "tp": 860,
-      "fp": 3118,
-      "fn": 28,
-      "precision": 0.2161890397184515,
-      "recall": 0.9684684684684685,
-      "f1": 0.35347307850390464,
-      "ap50_fixed_curve": 0.7456631146841831
+      "gt": 888,
+      "pred": 4427,
+      "tp": 861,
+      "fn": 27,
+      "recall": 0.9695945945945946
     }
   ],
+  "paired_summary": {
+    "A_both": 841,
+    "B_multi_recovered": 20,
+    "C_single_lost": 14,
+    "D_both_missed": 13,
+    "single_mean_iou": 0.8060023963238765,
+    "multi_mean_iou": 0.8432429770226995,
+    "delta_mean_iou": 0.03724058069882297,
+    "single_median_iou": 0.8181818127632141,
+    "multi_median_iou": 0.8652849793434143,
+    "pct_improved": 52.91319857312723,
+    "per_subarea": [
+      {
+        "subarea": "Subarea 1",
+        "image_id": "far_scale_id81_x819_y8190_crop1024",
+        "n_both": 266,
+        "single_mean_iou": 0.7892358576444755,
+        "multi_mean_iou": 0.8314143114520195,
+        "delta_iou": 0.042178453807543995,
+        "pct_improved": 56.766917293233085
+      },
+      {
+        "subarea": "Subarea 2",
+        "image_id": "far_scale_id91_x2457_y9009_crop1024",
+        "n_both": 282,
+        "single_mean_iou": 0.8150172047581233,
+        "multi_mean_iou": 0.8446345519512257,
+        "delta_iou": 0.029617347193102463,
+        "pct_improved": 47.5177304964539
+      },
+      {
+        "subarea": "Subarea 3",
+        "image_id": "far_scale_id188_x3276_y18837_crop1024",
+        "n_both": 293,
+        "single_mean_iou": 0.8125475270756276,
+        "multi_mean_iou": 0.8526422975413221,
+        "delta_iou": 0.040094770465694596,
+        "pct_improved": 54.60750853242321
+      }
+    ]
+  },
   "fed_groups": [
     {
       "fed_group": "<0.15 m",
-      "gt": 9,
-      "tp_single": 3,
-      "recall_single": 0.3333333333333333,
-      "tp_multi": 8,
-      "recall_multi": 0.8888888888888888,
-      "delta_recall": 0.5555555555555556
+      "gt": 4,
+      "tp_single": 1,
+      "recall_single": 0.25,
+      "tp_multi": 3,
+      "recall_multi": 0.75,
+      "delta_recall": 0.5
     },
     {
       "fed_group": "0.15–0.25 m",
-      "gt": 255,
-      "tp_single": 235,
-      "recall_single": 0.9215686274509803,
-      "tp_multi": 243,
-      "recall_multi": 0.9529411764705882,
-      "delta_recall": 0.03137254901960784
+      "gt": 220,
+      "tp_single": 198,
+      "recall_single": 0.9,
+      "tp_multi": 210,
+      "recall_multi": 0.9545454545454546,
+      "delta_recall": 0.05454545454545454
     },
     {
       "fed_group": "0.25–0.50 m",
-      "gt": 405,
-      "tp_single": 398,
-      "recall_single": 0.9827160493827161,
-      "tp_multi": 395,
-      "recall_multi": 0.9753086419753086,
-      "delta_recall": -0.007407407407407408
+      "gt": 425,
+      "tp_single": 420,
+      "recall_single": 0.9882352941176471,
+      "tp_multi": 417,
+      "recall_multi": 0.9811764705882353,
+      "delta_recall": -0.007058823529411765
     },
     {
       "fed_group": "≥0.50 m",
-      "gt": 219,
-      "tp_single": 217,
-      "recall_single": 0.9908675799086758,
-      "tp_multi": 214,
-      "recall_multi": 0.9771689497716894,
-      "delta_recall": -0.0136986301369863
+      "gt": 239,
+      "tp_single": 236,
+      "recall_single": 0.9874476987447699,
+      "tp_multi": 231,
+      "recall_multi": 0.9665271966527197,
+      "delta_recall": -0.02092050209205021
     }
   ],
-  "note": "Fixed IoU=0.50 operating-point evaluation only. Full-confidence AP was intentionally not run because the formal fusion cache contains 5,126–6,970 final candidates per crop and the 480x480 matrix workload was not proportionate to the requested low-cost validation."
+  "fusion_stats": [
+    {
+      "image_id": "far_scale_id81_x819_y8190_crop1024",
+      "scales": {
+        "coarse": {
+          "tiles": 1,
+          "raw": 410,
+          "within": 401
+        },
+        "medium": {
+          "tiles": 9,
+          "raw": 1122,
+          "within": 782
+        },
+        "fine": {
+          "tiles": 36,
+          "raw": 1853,
+          "within": 1297
+        }
+      },
+      "within_total": 2480,
+      "final": 1509,
+      "elapsed_s": 100.7
+    },
+    {
+      "image_id": "far_scale_id91_x2457_y9009_crop1024",
+      "scales": {
+        "coarse": {
+          "tiles": 1,
+          "raw": 515,
+          "within": 494
+        },
+        "medium": {
+          "tiles": 9,
+          "raw": 1218,
+          "within": 829
+        },
+        "fine": {
+          "tiles": 36,
+          "raw": 1786,
+          "within": 1133
+        }
+      },
+      "within_total": 2456,
+      "final": 1300,
+      "elapsed_s": 101.77
+    },
+    {
+      "image_id": "far_scale_id188_x3276_y18837_crop1024",
+      "scales": {
+        "coarse": {
+          "tiles": 1,
+          "raw": 547,
+          "within": 518
+        },
+        "medium": {
+          "tiles": 9,
+          "raw": 1356,
+          "within": 955
+        },
+        "fine": {
+          "tiles": 36,
+          "raw": 2219,
+          "within": 1491
+        }
+      },
+      "within_total": 2964,
+      "final": 1618,
+      "elapsed_s": 111.07
+    }
+  ]
 }

@@ -2,44 +2,10 @@
   "method": "mask-interior surface + robust local plane from unmasked exterior points",
   "source_inventory": {
     "n_2d_instances": 113082,
-    "frozen_2d_directory": "output\\dom2_cascade_maxdet1000_20261019",
-    "dom_crs": "EPSG:4536",
     "dom_width": 8783,
     "dom_height": 21713,
     "dom_gsd_m": 0.01,
-    "point_count": 146721392,
-    "point_cloud_files": [
-      {
-        "path": "docs\\data\\pointcloud2\\Data\\BlockB.laz",
-        "size_bytes": 475771678,
-        "modified_local": "2026-07-21T20:08:42.755349"
-      },
-      {
-        "path": "docs\\data\\pointcloud2\\Data\\BlockY.laz",
-        "size_bytes": 658321933,
-        "modified_local": "2026-07-21T20:08:46.284507"
-      }
-    ],
-    "instances_file": {
-      "path": "output\\dom2_cascade_maxdet1000_20261019\\rock_instances.json",
-      "size_bytes": 35859176,
-      "modified_local": "2026-10-19T10:16:12.116591"
-    },
-    "masks_file": {
-      "path": "output\\dom2_cascade_maxdet1000_20261019\\rock_masks.npz",
-      "size_bytes": 30248343,
-      "modified_local": "2026-10-19T10:16:18.412348"
-    },
-    "dom_file": {
-      "path": "docs\\data\\dom2\\DOM.tif",
-      "size_bytes": 572246536,
-      "modified_local": "2026-07-14T19:44:29.308603"
-    },
-    "model_file": {
-      "path": "models/volume_correction/lightgbm_current.txt",
-      "size_bytes": 369420,
-      "modified_local": "2026-10-25T21:03:23.414853"
-    }
+    "point_count": 146721392
   },
   "mask_audit": {
     "mask_count": 113082,

@@ -9,3 +9,5 @@ The JSON and CSV files in this directory are compact snapshots of the result cha
 - `reference_annotation_evaluation/`: formal fixed-operating-point tables for the reference-annotation evaluation.
 
 The full 113,082-row instance table and raw prediction folders are not included in this GitHub candidate. They should be deposited separately if the authors decide that the derived site data can be released.
+
+See [calibration sensitivity](calibration_sensitivity/) for Table 2 and Tables S4–S7. The site JSON reports baseline uncertainty only.

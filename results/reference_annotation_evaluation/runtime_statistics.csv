@@ -1,7 +1,4 @@
-﻿image_id,method,seconds,tiles,raw_predictions,final_predictions
-far_scale_id81_x819_y8190_crop1024,single_scale,,1,1000,
-far_scale_id81_x819_y8190_crop1024,multi_scale_fused,,35,34181,1362
-far_scale_id91_x2457_y9009_crop1024,single_scale,,1,1000,
-far_scale_id91_x2457_y9009_crop1024,multi_scale_fused,,35,33801,647
-far_scale_id188_x3276_y18837_crop1024,single_scale,,1,998,
-far_scale_id188_x3276_y18837_crop1024,multi_scale_fused,,35,33917,808
+image_id,elapsed_s
+far_scale_id81_x819_y8190_crop1024,100.7
+far_scale_id91_x2457_y9009_crop1024,101.77
+far_scale_id188_x3276_y18837_crop1024,111.07

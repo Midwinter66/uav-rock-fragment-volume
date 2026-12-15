@@ -77,20 +77,24 @@ src/volume_measurement/
 
 The gate script has historical defaults. For a current replay, pass the current frozen inventory, current point-cloud/DOM paths, current LightGBM model and current output directory explicitly. If using the legacy metrics bridge, pass it explicitly and record that choice in the run log.
 
-## 6. 888-instance reference evaluation
+## 6. Figure 7 and the 888 reference polygons
 
-The formal evaluation code is under `src/validation/`. The current formal tables in `results/reference_annotation_evaluation/` correspond to 888 manually annotated instances across three non-overlapping subareas.
+Place the three authorized 1024 px PNGs in data/reference_annotation/crops/ and matching LabelMe JSONs in data/reference_annotation/annotations/. Use the IDs in src/validation/run_native_1024.py. Provide models/segmentation_checkpoint.pt and set PYTHONPATH as above. Run from the repository root.
 
-The current release candidate does not include the three source crop images referenced by the original evaluation manifest. Therefore the code is traceable and the result tables are inspectable, but a fresh local replay of this evaluation is blocked until those images are restored or deposited.
+    python src/validation/run_native_1024.py
 
-## 7. Reproducibility status
+Compare outputs/validation_1024/summary_1024.json with results/reference_annotation_evaluation/. Use matched references and common-mask IoU. Incomplete annotations prevent estimating full-scene precision. The companion evaluate_multiscale.py supplies matching utilities. Do not resize the inputs to 960 px.
 
-| Level | Status |
-|---|---|
-| Read and inspect current reported results | Ready |
-| Recalculate current result totals from supplied summaries | Ready |
-| Rerun external CT model with supplied derived data | Depends on environment and data permissions |
-| Rerun complete mine-site DOM/point-cloud chain | Requires restricted inputs and checkpoint |
-| Rerun 888-instance evaluation from raw crops | Blocked until three source crops are restored |
+## 7. CT sensitivity and Table 2
 
-This wording is intentional: it prevents the homepage from claiming a one-click reproduction that the current package does not yet provide.
+Use the original rock-level split (326/70/69). The scale factor is 19.696184871503984 and the grid spacing is 10 mm. With authorized meshes in data/meshes/T01 and L01, and the baseline samples.csv and splits.json in data/ct, rebuild the six shifts.
+
+    python scripts/build_plane_variants.py --meshes data/meshes --dataset data/ct --out outputs/ct
+
+For the following step, provide the baseline four-feature model and the frozen site_features.csv. This file contains a unique instance_id, FED_m, V_replay (raw cubic metres), V_est_m3 (baseline cubic metres), H_std_norm, fill_ratio, solidity and compactness for each of 69,433 objects.
+
+    python scripts/replay_calibration.py --planes outputs/ct/planes465.csv --site data/site_features.csv --baseline models/volume_correction/lightgbm_current.txt --out outputs/check
+
+Compare ct_sensitivity.csv, site_scenarios.csv and cdf_gaps.csv with results/calibration_sensitivity/. LightGBM 4.7.0 selected iteration 159. Only shifts of 0, 10, 20 and 30 percent enter training and validation. The 69 held-out rocks were reused in exploratory diagnostics. Maximum CDF gaps are percentage points, computed after aggregating ties.
+
+The standalone verification reads included tables. Fresh inference and retraining require external inputs. No raw site data or model weights are bundled.

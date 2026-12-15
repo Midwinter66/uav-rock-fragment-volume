@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated: "2026-10-25"
+updated: "2026-12-14"
 project_root: "."
 purpose: "记录当前论文工程的唯一证据入口，不复制大型原始数据。"
 governance_status: "PAPER_RESULT_CHAIN_RECALIBRATED"
@@ -20,7 +20,7 @@ source_of_truth:
 current_experiment:
   id: "EXP-DOM2-MAXDET1000-LOCALMASK-GROUND-SCALE196962-20261025"
   status: "CURRENT_PAPER_RESULT"
-  data_scope: "Frozen DOM2 2D inventory and local-mask-ground geometry; only the external CT scale calibration and correction model were replaced."
+  data_scope: "DOM2 inventory, DOM3 validation and two CT calibrations."
   scale_factor: 19.696184871503984
   2d_chain:
     raw_detections: 336941
@@ -34,7 +34,19 @@ current_experiment:
   volume:
     raw_2_5d_m3: 1512.1245135295055
     corrected_conditional_m3: 1035.9013956459173
+    perturbed_conditional_m3: 1580.486363207241
+  validation_1024:
+    subareas: 3
+    gsd_m: 0.01
+    reference_instances: 888
+    predictions: [1472, 4427]
+    matches: [855, 861]
+    common_matches: 841
+  plane_shifts:
+    training: [0, 0.10, 0.20, 0.30]
+    evaluation: [0, 0.10, 0.15, 0.20, 0.25, 0.30]
   uncertainty:
+    scope: "baseline CT calibration only"
     k: 2
     fully_correlated_geometry_u95_m3: 210.5154799108168
     fully_correlated_geometry_u95_relative: 0.20321961220986173
@@ -44,9 +56,3 @@ evidence_levels:
   HISTORICAL_RECORD_ONLY: "只在旧日志、旧论文或旧输出中出现，不能覆盖当前结果。"
   UNVERIFIED: "当前材料不能证明；不得写成已验证事实。"
   PARTIAL: "部分可核验，但缺少独立测量或代表性验证。"
-known_conflicts:
-  - "S1C 输出保留为历史探索结果，不作为论文当前结果。"
-  - "README.md 和部分旧项目上下文仍含 V5 或 S1C 数据链，不能作为当前论文数值来源。"
-  - "外部 CT 留出集误差不等于矿区现场体积准确度；矿区无独立体积真值。"
-  - "当前工程仍是未提交的混合 Git 工作区；结果与脚本尚未绑定到干净提交。"
-next_gate: "基于此结果链继续审查第三章与讨论、结论的边界表述；不重新运行二维检测或多尺度融合。"

@@ -16,13 +16,13 @@ import numpy as np
 
 
 try:
-    from .shape_features_v2 import (
+    from .shape_features import (
         FEATURE_NAMES,
         compute_surface_descriptors,
         extract_features as _extract_v2_features,
     )
 except ImportError:
-    from shape_features_v2 import (
+    from shape_features import (
         FEATURE_NAMES,
         compute_surface_descriptors,
         extract_features as _extract_v2_features,

@@ -12,3 +12,23 @@ outputs/
 tmp/
 .DS_Store
 Thumbs.db
+
+# Keep restricted inputs, local credentials and manuscript files out of the release
+.env
+.env.*
+*.pem
+*.key
+*.docx
+*.pptx
+*.las
+*.laz
+*.tif
+*.tiff
+*.obj
+*.npz
+*.pt
+*.pth
+models/volume_correction/
+site_features.csv
+planes465.csv
+experimental_augmented.txt

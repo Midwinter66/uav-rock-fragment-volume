@@ -1,12 +1,12 @@
 # Release candidate audit
 
-Prepared from the current paper result chain on 2026-12-01.
+Prepared from the current paper result chain on 2026-12-15.
 
 ## Included source groups
 
 - `src/rockseg/`: current tiling, segmentation, fusion, point-cloud and volume modules.
 - `src/volume_measurement/`: current CT feature, LightGBM, geometry-gate and correction modules selected for the manuscript chain.
-- `src/validation/`: formal reference-annotation multiscale evaluation and replay helpers.
+- `src/validation/`: native 1024 px reference validation and paired matching helpers.
 - `configs/current_experiment.yaml`: the current experiment record and source-of-truth pointers.
 
 ## Excluded deliberately
@@ -21,6 +21,10 @@ Prepared from the current paper result chain on 2026-12-01.
 - the full 113,082-row instance table;
 - the three validation crop images still needed for a fresh 888-instance replay.
 
+## December 14 verification
+
+The native-window evaluation replaces the earlier resized-crop results. Local replay from derived features reproduced all three volume sums and the perturbation model SHA-256. Fresh full-scene inference and raw-mesh reconstruction were not rerun during this sync.
+
 ## Verification performed
 
 - `scripts/verify_current_results.py` passed against the included snapshots.
@@ -32,6 +36,6 @@ Prepared from the current paper result chain on 2026-12-01.
 
 1. Confirm authorship, repository name and code/data licences.
 2. Decide which large inputs can be public and which require reviewer-only access.
-3. Restore the three 888-evaluation crops or document their access route.
+3. Confirm release terms for the three native crops and their reference annotations.
 4. Parameterize the remaining historical script defaults and run a clean-environment smoke test.
 5. Add a final citation file and persistent release identifier.
