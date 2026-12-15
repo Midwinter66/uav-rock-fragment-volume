@@ -1,165 +1,79 @@
 # Physical-Scale-Driven 2D–3D Measurement of Rock Fragment Size Distributions and Conditional Volumes in Blast Muckpiles
 
-<p align="left">
-  <img src="https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white" alt="Python 3.10">
-  <img src="https://img.shields.io/badge/Segmentation-YOLO11m--seg-287f8c" alt="YOLO11m-seg">
-  <img src="https://img.shields.io/badge/Correction-LightGBM-365b6b" alt="LightGBM">
-  <img src="https://img.shields.io/badge/Status-Manuscript%20Review-555555" alt="Manuscript Review">
-</p>
+[Check the results](#quick-check) · [Reproduction guide](REPRODUCE.md) · [Paper-to-code map](#paper-to-code-map) · [Data access](DATA_AVAILABILITY.md)
 
-This repository contains the code and small result summaries associated with the manuscript on measuring rock-block size and conditional volume from UAV-derived digital orthophotos (DOMs) and registered photogrammetric point clouds.
+A drone survey shows the exposed surfaces of a blast muckpile. It cannot show where each fragment ends beneath its neighbours. **How much does that missing geometry matter when estimating total volume and the size distribution of the fragments?**
 
-The workflow combines physical-scale tiling, instance consolidation, 2D–3D geometric screening, mask-constrained 2.5D visible-volume estimation, and shape-conditioned volume correction with an external CT reference set.
+We held the same 69,433 measurable fragments fixed and changed how we estimated their volumes. The two CT calibrations gave totals that differed by **52.57%** relative to the baseline. Across three weighting schemes, the largest gap between cumulative size distributions was only **0.438 percentage points**.
 
-<p align="center">
-  <img src="docs/assets/workflow_overview.png" alt="Data support and six-stage regional rock-fragment measurement workflow" width="100%">
-</p>
-<p align="center">
-  <em>Overview of the data architecture and six-stage physical-scale-driven rock-fragment measurement workflow (adapted from the associated manuscript).</em>
-</p>
+## How the measurement works
 
-> **Release status.** This repository accompanies the manuscript and holds the curated code and compact result snapshots from the current result chain. Large raw imagery, point clouds, external UAV training data, CT meshes, and the YOLO checkpoint are intentionally not included until redistribution permissions and a repository/data-archive route are confirmed.
+![External training data and site observations enter a six-stage workflow from segmentation to regional statistics.](docs/assets/workflow_overview.png)
+
+1. **Detect fragments at three scales.** The same YOLO11m-seg weights process 10.24, 5.12 and 2.56 m windows from a UAV digital orthophoto map (DOM). Each input is 1024 × 1024 pixels.
+2. **Consolidate masks.** Merge repeated observations within each scale and resolve duplicates across scales. This leaves 113,082 candidate masks.
+3. **Check geometric support.** Link masks to the registered point cloud. Of 101,242 candidates assessed for volume estimation, 69,433 met the geometric criteria.
+4. **Measure visible volume.** Integrate positive surface heights above a local plane fitted to surrounding points. Calculate four shape descriptors per fragment.
+5. **Compare CT calibrations.** Train LightGBM on closed CT meshes using either the lowest mesh elevation or a set of raised reference planes. Each model predicts a separate correction ratio for each site fragment.
+6. **Aggregate and compare.** Sum individual volumes and use them as weights in the size distribution. Evaluate measurement uncertainty under the baseline calibration separately.
+
+## What changed when the calibration changed?
+
+Footprint-equivalent diameter (FED) is the diameter of a circle with the same area as the fragment mask. P50 and P80 are the smallest diameters at which cumulative volume reaches 50% and 80%. Only the volume weights change between rows.
+
+| Volume weights | Aggregate volume (m³) | FED P50 (m) | FED P80 (m) |
+|---|---:|---:|---:|
+| Raw 2.5D surface integral | 1,512.12 | 0.9431 | 1.4916 |
+| Baseline CT calibration | 1,035.90 | 0.9452 | 1.4916 |
+| Perturbation-based CT calibration | 1,580.49 | 0.9468 | 1.4964 |
+
+**Why did the curves stay close?** Fragments with FED ≥ 0.50 m contributed 84.18–84.61% of volume in all three schemes. Across size bins at and above 0.50 m, the second calibration increased volumes by similar amounts (51.60–53.77%). Dividing each cumulative sum by its own total largely cancelled this common increase.
+
+[Table 2 values](results/calibration_sensitivity/site_scenarios.csv) · [Pairwise curve gaps](results/calibration_sensitivity/cdf_gaps.csv) · [Size bins](results/calibration_sensitivity/fed_bins.csv)
+
+### What the evidence supports
+
+- **Mask agreement.** In three windows from another DOM at the same mine, recall on 888 partial annotations rose from 0.963 to 0.970. Mean mask IoU rose from 0.806 to 0.843 on 841 common matches. Incomplete labels preclude a full-scene precision estimate.
+- **External volume accuracy.** On 69 held-out CT meshes at the baseline plane, volume MAPE was 53.59% for raw integration, 7.22% for a constant ratio and 6.08% for LightGBM. Only 24.74% of site fragments fell within all four baseline training ranges. This rose to 43.51% with perturbation training.
+- **Conditional uncertainty.** For the baseline total of 1,035.90 m³, expanded uncertainty was ±152.97 m³ with independent geometric terms across fragments and ±210.52 m³ with fully correlated terms (assumed vertical standard uncertainty 10 mm, `k = 2`). This budget excludes calibration transfer bias.
+
+The totals describe the measurable subset. All three curves share the same masks, site reference planes and FED values. Their agreement on this muckpile does not establish field accuracy.
 
 ## Quick check
 
-Run **python scripts/verify_current_results.py** from the repository root. No GPU, weights or mine data are required to verify the reported summary statistics. For **Figure 7**, use [native-window validation](src/validation/run_native_1024.py). For **Table 2**, see [calibration replay](scripts/replay_calibration.py). Input requirements are listed in the [reproduction guide](REPRODUCE.md).
-
-## What is included
-
-```text
-uav-rock-fragment-volume/
-├── README.md
-├── REPRODUCE.md
-├── DATA_AVAILABILITY.md
-├── LICENSE_STATUS.md
-├── requirements.txt
-├── environment.yml
-├── docs/
-│   └── assets/
-│       └── workflow_overview.png
-├── configs/
-│   └── current_experiment.yaml
-├── scripts/
-│   ├── verify_current_results.py
-│   ├── build_plane_variants.py
-│   └── replay_calibration.py
-├── src/
-│   ├── rockseg/
-│   ├── volume_measurement/
-│   └── validation/
-├── results/
-│   ├── site_volume_results.json
-│   ├── multiscale_fusion_manifest.json
-│   ├── ct_correction_metrics.json
-│   ├── ct_test_predictions.csv
-│   ├── calibration_sensitivity/
-│   └── reference_annotation_evaluation/
-└── models/
-    └── segmentation_checkpoint.sha256
-```
-
-The source tree is a curated publication copy of the current implementation. It excludes Python caches, old exploratory result chains, local absolute paths, raw mine-site files, and historical manuscript material.
-
-## Measurement results
-
-The reported manuscript values are tied to the experiment recorded in `configs/current_experiment.yaml`. The main current outputs are:
-
-| Quantity | Value |
-|---|---:|
-| Final 2D candidates | 113,082 |
-| Objects entering volume-estimability assessment | 101,242 |
-| Volume-estimable objects | 69,433 |
-| Raw 2.5D visible volume | 1,512.12 m³ |
-| Baseline conditional volume | 1,035.90 m³ |
-| Perturbation-based conditional volume | 1,580.49 m³ |
-| Maximum pairwise volume-weighted FED CDF gap | 0.438 percentage points |
-| Reference matches, coarse / multiscale | 855 / 861 of 888 |
-| Mean IoU on 841 common matches | 0.806 / 0.843 |
-| External CT meshes | 465 |
-| External CT split | 326 / 70 / 69 |
-| Held-out LightGBM MAPE | 6.08% |
-| Baseline, fully correlated geometry, expanded uncertainty, k = 2 | ±210.52 m³ |
-
-The three-part reference-annotation evaluation is stored under `results/reference_annotation_evaluation/`. It contains the formal operating-point tables used by the manuscript. The evaluation code is included, but the three source validation crops are not present in this release candidate and must be restored or deposited before claiming one-click replay of that evaluation.
-
-The same 69,433 fragments enter all three weighting schemes. The two CT calibrations differ by 52.57% in aggregate volume. The uncertainty budget applies to the baseline only.
-
-See [the calibration tables](results/calibration_sensitivity/) and [replay instructions](REPRODUCE.md). The standard-library check below can run before installing dependencies.
-
-## Installation
-
-The recommended environment is Python 3.10. A CUDA-enabled PyTorch installation should be selected according to the local GPU and the official PyTorch installation matrix before installing the remaining packages.
-
-```bash
-conda env create -f environment.yml
-conda activate rockseg-measurement
-```
-
-From the repository root, expose the source tree before running the scientific scripts:
-
-```bash
-# Linux/macOS
-export PYTHONPATH="$PWD/src"
-
-# Windows PowerShell
-$env:PYTHONPATH = "$PWD\src"
-```
-
-Alternatively:
-
-```bash
-python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-Check the bundled result tables using only the Python standard library:
+From the repository root, run this standard-library check without a GPU or private data.
 
 ```bash
 python scripts/verify_current_results.py
 ```
 
-## Reproduction route
+It checks reported values against bundled tables and recomputes selected statistics. To rerun inference or calibration, follow the [input and installation instructions](REPRODUCE.md).
 
-The complete route is documented in [`REPRODUCE.md`](REPRODUCE.md). In brief, it has four stages:
+## Paper-to-code map
 
-1. Run or restore the YOLO11m-seg checkpoint and the DOM tile predictions.
-2. Apply within-scale consolidation and cross-scale deduplication with the code in `src/rockseg/`.
-3. Associate the final masks with the registered point cloud and apply the local reference-plane, FED-gating, surface-quality and 2.5D-volume code in `src/volume_measurement/`.
-4. Build the external CT feature set, train/evaluate the LightGBM correction model, and apply the saved model to the frozen mine-site inventory.
+| Paper | Implementation | Evidence |
+|---|---|---|
+| Sections 2.2–2.3, 3.2 | [Tiling](src/rockseg/tiling.py), [segmentation](src/rockseg/segmentation.py), [fusion](src/rockseg/fusion.py) | [Full DOM run](results/multiscale_fusion_manifest.json) |
+| Section 3.1, Fig. 7 | [Native-window validation](src/validation/run_native_1024.py) | [Paired evaluation](results/reference_annotation_evaluation/experiment_report_formal.md) |
+| Sections 2.4–2.5, 3.3 | [Geometry and integration](src/volume_measurement/run_geometry_gate.py), [descriptors](src/volume_measurement/shape_features.py) | [Site summary](results/site_volume_results.json) |
+| Sections 2.6, 3.4, Table 1 | [Build CT data](src/volume_measurement/build_ct_dataset.py), [train baseline](src/volume_measurement/train_volume_correction.py) | [CT predictions](results/ct_test_predictions.csv) |
+| Tables S4–S5 | [Generate plane shifts](scripts/build_plane_variants.py), [compare models](scripts/replay_calibration.py) | [CT errors](results/calibration_sensitivity/ct_sensitivity.csv), [feature coverage](results/calibration_sensitivity/shift_coverage.csv) |
+| Sections 2.7, 3.5, Tables 2 and S3 | [Regional statistics](scripts/replay_calibration.py), [uncertainty](src/volume_measurement/run_geometry_gate.py) | [Volumes and quantiles](results/calibration_sensitivity/site_scenarios.csv), [budget](results/site_volume_results.json) |
+| Tables S6–S7 | [Summary checks](scripts/verify_current_results.py) | [Size bins](results/calibration_sensitivity/fed_bins.csv), [shared pixels](results/calibration_sensitivity/overlap_summary.csv) |
 
-The current outputs are supplied as evidence snapshots so that the manuscript numbers can be checked without rerunning the full DOM and point-cloud workflow. A full rerun requires the restricted input data, the trained segmentation checkpoint, current command-line paths, and the dependencies listed above.
+## Repository guide
 
-## Code-to-paper map
-
-| Manuscript content | Main implementation |
+| Directory | Contents |
 |---|---|
-| Physical-scale tiling and segmentation | `src/rockseg/tiling.py`, `segmentation.py`, `pipeline.py`, `models.py` |
-| Within-scale consolidation and cross-scale deduplication | `src/rockseg/fusion.py` |
-| Point-cloud association and local geometry | `src/rockseg/validation_3d.py`, `src/volume_measurement/run_geometry_gate.py` |
-| 2.5D visible volume and shape descriptors | `src/volume_measurement/shape_features.py`, `simulate_2_5d.py`, `volume_estimators.py` |
-| External CT reference dataset and correction model | `build_ct_dataset.py`, `train_volume_correction.py`, `apply_volume_correction.py` |
-| Reference-annotation multiscale evaluation | `src/validation/run_native_1024.py` |
+| [src](src/) | Segmentation, mask fusion, geometric measurement and annotation matching |
+| [scripts](scripts/) | Snapshot checks, CT variants and calibration replay |
+| [configs](configs/) | Experiment settings and input paths |
+| [results](results/) | Compact CSV and JSON tables for the paper |
+| [models](models/) | Checkpoint checksum and access notes |
+| [docs](docs/) | Workflow illustration |
 
-## Data and model access
+## Access and citation
 
-The repository does not currently contain the full DOM, registered point clouds, external UAV training images/annotations, CT meshes, or `best.pt`. These files are either large, derived from restricted data, or require redistribution-permission checks. See [`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md) for the release decision and the exact files still needed for full replay.
+The [data inventory](DATA_AVAILABILITY.md) identifies the inputs required for independent runs. Raw imagery, point clouds, training labels, full site features and trained weights are outside this repository. See the [CT source dataset](https://doi.org/10.5281/zenodo.14850374) and [licence status](LICENSE_STATUS.md).
 
-The checkpoint hash recorded in `models/segmentation_checkpoint.sha256` is provided for integrity checking only; it is not a public download link.
-
-## Limitations of this release candidate
-
-- The current result files are reproducible as arithmetic evidence, but the repository is not yet a completely self-contained, one-command rerun package.
-- Some original scripts retain historical defaults. The current experiment must use the paths and model/result files specified in `REPRODUCE.md` rather than relying on those defaults.
-- External CT test performance is an external validation result; it is not a mine-site absolute-volume accuracy claim.
-- The reported regional volume and uncertainty refer to the volume-estimable subset and the stated conditional uncertainty budget.
-
-## Citation
-
-The repository citation file will be added after the manuscript title, author list, repository owner, license, and DOI/identifier are confirmed. Please cite the associated paper once it is published.
-
-## License
-
-No open-source license is asserted in this release candidate. Redistribution is blocked until the authors confirm the rights for the code, model weights, external images, annotations, CT meshes, and derived result tables. See `LICENSE_STATUS.md`.
+When referring to these results, use the manuscript title above and record the Git commit used for the analysis.
