@@ -1,4 +1,8 @@
-"""Paired single-scale vs physical-scale multi-scale validation on 888 GT rocks.
+"""Historical helper for paired single-scale vs physical-scale validation.
+
+For the paper use run_native_1024.py, which sets EVAL_SIZE to 1024 and uses
+the final fixed-operating-point comparison; this standalone legacy harness
+is not the reference run.
 
 This is an independent validation harness.  It does not modify production
 results, model weights, or manuscript files.  The segmentation and fusion

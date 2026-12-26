@@ -1,14 +1,7 @@
 # License status
 
-The release candidate is not licensed for public redistribution yet.
+The study author has confirmed that study data may be shared. The repository remains private during author review; an explicit public reuse license for the original code, original study data and author-trained weights has not yet been chosen. Do not infer a license from repository visibility.
 
-Before creating a public GitHub repository, the authors must decide separately for:
+Original external CT meshes are distributed by their creator, David Čapek, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) at [Zenodo record 14850374](https://zenodo.org/records/14850374). Attribute that source when using its meshes or the reconstructed CT-derived records. This does not change the original dataset's terms.
 
-1. original source code;
-2. trained model weights;
-3. external UAV images and annotations;
-4. external CT meshes;
-5. study-site DOM and registered point clouds;
-6. derived result tables.
-
-Do not add an MIT, Apache-2.0 or other licence file until the corresponding rights have been confirmed. A public repository without a licence does not grant reuse permission.
+Confirm the applicable third-party UAV training-source and segmentation-model redistribution terms before distributing any external training assets or segmentation weights. The baseline LightGBM model and derived calibration inputs bundled here are generated study outputs.

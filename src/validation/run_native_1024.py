@@ -1,4 +1,4 @@
-"""Native 1024 px validation for Fig. 7 and Section 3.1."""
+"""Native 1024 px validation for Figs. 7–8 and Section 3.1."""
 from __future__ import annotations
 
 import csv
@@ -23,8 +23,8 @@ from rockseg.segmentation import SegmentationPredictor, predictions_to_instances
 from rockseg.tiling import generate_tiles  # noqa: E402
 
 OUT_DIR = PROJECT_ROOT / "outputs" / "validation_1024"
-IMG_DIR = PROJECT_ROOT / "data/reference_annotation/crops"
-ANN_DIR = PROJECT_ROOT / "data/reference_annotation/annotations"
+IMG_DIR = PROJECT_ROOT / "repro_data/reference_annotation/crops"
+ANN_DIR = PROJECT_ROOT / "repro_data/reference_annotation/annotations"
 MODEL_PATH = PROJECT_ROOT / "models/segmentation_checkpoint.pt"
 
 IMAGE_IDS = [
@@ -38,19 +38,36 @@ IMGSZ = 1024
 OP_CONF = 0.25
 NMS_IOU = 0.70
 MAX_DET = 1000
-EVAL_SIZE = 480
+EVAL_SIZE = 1024
+ev.EVAL_SIZE = EVAL_SIZE
 
 
 def fast_iou_matrix(gt: np.ndarray, pred: np.ndarray) -> np.ndarray:
     if not len(gt) or not len(pred):
         return np.zeros((len(gt), len(pred)), dtype=np.float32)
-    gf = gt.astype(np.float32)
-    pf = pred.astype(np.float32)
-    inter = gf @ pf.T
-    ag = gf.sum(1)[:, None]
-    ap = pf.sum(1)[None, :]
-    union = ag + ap - inter
-    return np.divide(inter, np.maximum(union, 1.0), dtype=np.float32)
+    def pack(flat):
+        mask = flat.reshape(EVAL_SIZE, EVAL_SIZE)
+        x, y, w, h = cv2.boundingRect(mask)
+        crop = mask[y:y+h, x:x+w]
+        return (x, y, x+w, y+h), crop, int(np.count_nonzero(crop))
+
+    ground = [pack(mask) for mask in gt]
+    boxes = np.asarray([item[0] for item in ground])
+    matrix = np.zeros((len(gt), len(pred)), dtype=np.float32)
+    for i, mask in enumerate(pred):
+        (a, b, c, d), crop, area = pack(mask)
+        if not area:
+            continue
+        overlaps = np.where((boxes[:, 0] < c) & (boxes[:, 2] > a)
+                            & (boxes[:, 1] < d) & (boxes[:, 3] > b))[0]
+        for j in overlaps:
+            (gx, gy, gr, gb), ref, ref_area = ground[j]
+            x0, y0 = max(a, gx), max(b, gy)
+            x1, y1 = min(c, gr), min(d, gb)
+            inter = np.count_nonzero(crop[y0-b:y1-b, x0-a:x1-a]
+                                     & ref[y0-gy:y1-gy, x0-gx:x1-gx])
+            matrix[j, i] = inter / max(area + ref_area - inter, 1)
+    return matrix
 
 
 ev.iou_matrix = fast_iou_matrix
@@ -259,6 +276,7 @@ def main() -> None:
 
     summary = {
         "total_elapsed_s": round(time.perf_counter() - t_start, 2),
+        "evaluation_grid_px": [EVAL_SIZE, EVAL_SIZE],
         "overall": overall_rows,
         "paired_summary": {
             "A_both": len(both),

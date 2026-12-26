@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated: "2026-12-14"
+updated: "2026-12-26"
 project_root: "."
 purpose: "记录当前论文工程的唯一证据入口，不复制大型原始数据。"
 governance_status: "PAPER_RESULT_CHAIN_RECALIBRATED"
@@ -8,10 +8,12 @@ large_scale_rerun_allowed: false
 source_of_truth:
   current_numeric_results:
     - "results/site_volume_results.json"
-    - "results/site_instance_metrics.csv.gz (to be deposited separately)"
+    - "repro_data/calibration/site_features.csv.gz"
+    - "repro_data/calibration/planes465.csv.gz"
+    - "results/site_instance_metrics.csv.gz (full inventory, to be deposited separately)"
   current_2d_manifest: "results/multiscale_fusion_manifest.json"
   external_dataset: "data/external_ct/current_dataset/"
-  external_model: "models/volume_correction/lightgbm_current.txt"
+  external_model: "repro_data/calibration/lightgbm_4feat_model.txt"
   current_method_code:
     - "src/rockseg/config.py"
     - "src/rockseg/fusion.py"
@@ -40,8 +42,14 @@ current_experiment:
     gsd_m: 0.01
     reference_instances: 888
     predictions: [1472, 4427]
-    matches: [855, 861]
-    common_matches: 841
+    matches: [854, 860]
+    common_matches: 839
+    single_only: 15
+    multiscale_only: 21
+    neither: 13
+    common_mean_iou: [0.8050132597728906, 0.8419785037796602]
+    bundled_crops: "repro_data/reference_annotation/"
+    evaluation_grid_px: [1024, 1024]
   plane_shifts:
     training: [0, 0.10, 0.20, 0.30]
     evaluation: [0, 0.10, 0.15, 0.20, 0.25, 0.30]

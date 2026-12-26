@@ -1,41 +1,12 @@
 # Release candidate audit
 
-Prepared from the current paper result chain on 2026-12-15.
+Aligned to the current manuscript on 2026-12-26. The original December 15 release and earlier evaluation remain in Git history.
 
-## Included source groups
+- The reference annotation evaluation uses the native 1024 × 1024 grid: 888 references, 854/860 matches, 839 common matches, 21 gains and 15 losses, common-mask mean IoU 0.805013 → 0.841979.
+- Per-instance rows, FED-group table and three subarea results match the archived native-grid result; Figures 7–8 and the current manuscript use this evaluation.
+- The original derived calibration records, current baseline model and site-feature table are included, together with the three native validation crops and reference annotations.
+- The workflow illustration is the current approved Figure 1. Full original manuscript DOCX, author materials, credentials, old exploratory results, full raw scene and external training/model files are deliberately excluded.
 
-- `src/rockseg/`: current tiling, segmentation, fusion, point-cloud and volume modules.
-- `src/volume_measurement/`: current CT feature, LightGBM, geometry-gate and correction modules selected for the manuscript chain.
-- `src/validation/`: native 1024 px reference validation and paired matching helpers.
-- `configs/current_experiment.yaml`: the current experiment record and source-of-truth pointers.
+Verification: run `python scripts/verify_current_results.py` and the bundled-input calibration replay in [REPRODUCE.md](REPRODUCE.md). These are compact result checks and derived-data replay, not fresh full-scene inference or independent field-volume validation.
 
-## Excluded deliberately
-
-- current manuscript and supplementary Word files;
-- historical exploratory scripts and old result chains;
-- Python caches and local editor files;
-- full DOM and registered point clouds;
-- external UAV images and annotations;
-- external CT meshes;
-- the YOLO checkpoint itself;
-- the full 113,082-row instance table;
-- the three validation crop images still needed for a fresh 888-instance replay.
-
-## December 14 verification
-
-The native-window evaluation replaces the earlier resized-crop results. Local replay from derived features reproduced all three volume sums and the perturbation model SHA-256. Fresh full-scene inference and raw-mesh reconstruction were not rerun during this sync.
-
-## Verification performed
-
-- `scripts/verify_current_results.py` passed against the included snapshots.
-- Python syntax compilation passed for the selected source files.
-- Unused `Ridge_4feat` outputs and training branch removed to match Table 1 of the manuscript.
-- Private GitHub repository `Midwinter66/uav-rock-fragment-volume` initialized for author and advisor review.
-
-## Open decisions before publication
-
-1. Confirm authorship, repository name and code/data licences.
-2. Decide which large inputs can be public and which require reviewer-only access.
-3. Confirm release terms for the three native crops and their reference annotations.
-4. Parameterize the remaining historical script defaults and run a clean-environment smoke test.
-5. Add a final citation file and persistent release identifier.
+The study author confirmed data sharing; code/data reuse terms, separate full-scene deposit, final persistent identifier and public/reviewer access still need to be set. Existing repository visibility is retained.

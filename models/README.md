@@ -1,7 +1,5 @@
 # Model files
 
-The current YOLO11m-seg checkpoint is not included yet because the redistribution rights for the trained weights and training data have not been confirmed.
+The YOLO11m-seg checkpoint is separate from the code repository. The `segmentation_checkpoint.sha256` file records the exact checkpoint hash. Confirm the applicable model and training-source distribution terms before publishing that checkpoint; supply it locally at `models/segmentation_checkpoint.pt` to repeat inference.
 
-`segmentation_checkpoint.sha256` records the SHA-256 hash of the local current checkpoint so that a later deposited or reviewer-only copy can be checked for identity.
-
-The external LightGBM correction model is represented by the current result snapshot and should be deposited together with the external CT-derived dataset after the data and model licence is confirmed.
+The four-feature baseline LightGBM model from the current, scaled CT split is bundled at [repro_data/calibration/lightgbm_4feat_model.txt](../repro_data/calibration/lightgbm_4feat_model.txt). The shift-trained model is refitted by [calibration replay](../scripts/replay_calibration.py).

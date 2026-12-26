@@ -8,7 +8,10 @@ installing the scientific-computing stack.
 from __future__ import annotations
 
 import csv
+from collections import Counter
+import hashlib
 import json
+import math
 from pathlib import Path
 
 
@@ -49,10 +52,10 @@ def main() -> None:
     overall_path = ROOT / "results/reference_annotation_evaluation/overall_metrics_formal_operating_fixed.csv"
     with overall_path.open("r", encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    check("888 evaluation rows", len(rows), 2)
+    check("evaluation configurations", len(rows), 2)
     check("single-scale prediction count", int(rows[0]["pred"]), 1472)
     check("multiscale prediction count", int(rows[1]["pred"]), 4427)
-    check("multiscale recall", round(float(rows[1]["recall"]), 3), 0.970)
+    check("multiscale recall", round(float(rows[1]["recall"]), 3), 0.968)
 
     def read_csv(path):
         with path.open(encoding="utf-8", newline="") as f:
@@ -61,11 +64,41 @@ def main() -> None:
     paired = read_csv(overall_path.parent / "paired_instance_analysis_formal_operating.csv")
     check("references",len(paired),888)
     common = [r for r in paired if r["recovery_type"]=="A_both"]
-    check("common matches",len(common),841)
-    for i,(key,n,mean) in enumerate([("single",855,.806),("multi",861,.843)]):
+    check("common matches",len(common),839)
+    check("unique reference identifiers", len({(r["image_id"], r["gt_id"]) for r in paired}), 888)
+    check("paired categories", dict(Counter(r["recovery_type"] for r in paired)),
+          {"A_both":839, "B_multi_recovered":21, "C_single_lost":15, "D_both_missed":13})
+    summary = load_json("results/reference_annotation_evaluation/experiment_report_formal_operating.json")
+    check("native evaluation grid", summary["evaluation_grid_px"], [1024, 1024])
+    for r in paired:
+        s = r["single_detected"] == "True"
+        m = r["multi_detected"] == "True"
+        expected = {(True, True):"A_both", (False, True):"B_multi_recovered",
+                    (True, False):"C_single_lost", (False, False):"D_both_missed"}[(s, m)]
+        if r["recovery_type"] != expected:
+            raise AssertionError("inconsistent paired detection category")
+    for key in ("single", "multi"):
+        val = sum(float(r[key+"_iou"]) for r in common)/len(common)
+        check(key+" exact common IoU", math.isclose(val,summary["paired_summary"][key+"_mean_iou"],abs_tol=1e-12), True)
+    for g in read_csv(overall_path.parent / "fed_group_metrics_formal_operating.csv"):
+        group = [r for r in paired if r["fed_group"]==g["fed_group"]]
+        check("FED group "+g["fed_group"], [len(group),sum(r["single_detected"]=="True" for r in group),sum(r["multi_detected"]=="True" for r in group)],
+              [int(g["gt"]),int(g["tp_single"]),int(g["tp_multi"])])
+    for index, region in enumerate(summary["paired_summary"]["per_subarea"],1):
+        subset=[r for r in paired if r["image_id"]==region["image_id"] and r["recovery_type"]=="A_both"]
+        check("subarea "+str(index)+" common count",len(subset),region["n_both"])
+        for key in ("single","multi"):
+            val=sum(float(r[key+"_iou"]) for r in subset)/len(subset)
+            check("subarea "+str(index)+" "+key+" mean IoU",math.isclose(val,region[key+"_mean_iou"],abs_tol=1e-12),True)
+    manifest=ROOT/"repro_data/SHA256SUMS.txt"
+    if manifest.is_file():
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            expected, path=line.split("  ",1)
+            check("input checksum "+path,hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),expected)
+    for i,(key,n,mean) in enumerate([("single",854,.805),("multi",860,.842)]):
         check(key+" hits",sum(r[key+"_detected"]=="True" for r in paired),n)
         check(key+" recall",round(float(rows[i]["recall"]),6),round(n/888,6))
-        check(key+" IoU",round(sum(float(r[key+"_iou"]) for r in common)/841,3),mean)
+        check(key+" IoU",round(sum(float(r[key+"_iou"]) for r in common)/839,3),mean)
 
     folder = ROOT / "results/calibration_sensitivity"
     site = read_csv(folder/"site_scenarios.csv")
@@ -88,7 +121,7 @@ def main() -> None:
           and r["policy"] in ("confidence","equal")),[1.61,1.77])
 
     print("\nSnapshot verification passed.")
-    print("This check does not prove that restricted raw inputs or model weights are publicly rerunnable.")
+    print("This snapshot check does not repeat network inference or raw surface reconstruction. Run calibration replay separately for the bundled derived inputs.")
 
 
 if __name__ == "__main__":

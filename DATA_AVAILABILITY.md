@@ -1,30 +1,23 @@
 # Data and model availability
 
-## Included in this release candidate
+The study author confirmed that the study data may be shared on 2026-12-26. This repository is being aligned to the current manuscript; its existing private visibility is retained for author review. Public access, licensing and persistent archive identifiers will be documented when the release is finalized.
 
-- current experiment metadata and result-chain configuration;
-- compact current summary files;
-- external CT test predictions and model metrics;
-- formal 888-instance evaluation tables;
-- source code for the segmentation, fusion, geometry, volume and correction steps.
+## Included in the current repository
 
-- Tables 2 and S4–S7 summary data and scripts for the perturbation model.
+- Exact native-resolution evaluation: three 1024 × 1024 UAV crops and their 888 reference polygons, paired-instance table, FED-group and subarea results.
+- CT calibration: derived plane-shift records for 465 closed meshes (six diagnostic shifts), the baseline LightGBM model, and held-out CT predictions.
+- Site calibration replay: derived features for the 69,433 volume-estimable fragments, including the original FED, raw integral and baseline volumes; compressed losslessly.
+- Source code, current configuration, compact results and executable verification/replay scripts.
 
-## Not included yet
+See [input details and checksums](repro_data/README.md) and [reproduction instructions](REPRODUCE.md).
 
-| Item | Reason | Required action |
-|---|---|---|
-| CT and site replay inputs | Derived records and trained weights held locally | Confirm access for site features, CT splits, sample tables and baseline model |
-| Study-site DOM | Large project-derived raster and possible site restrictions | Deposit in an appropriate data repository or provide reviewer-only access |
-| Registered point clouds | Large derived geospatial data | Confirm ownership and repository route |
-| External UAV training images and labels | Third-party/data-rights status not yet confirmed | Confirm redistribution permission before release |
-| External CT meshes | Large external/reference data | Confirm source licence and cite the source dataset |
-| YOLO11m-seg checkpoint | Model redistribution and training-data rights not yet confirmed | Confirm licence, then publish or provide a stable archive |
-| Three 888-evaluation crops | Needed for raw replay; verified locally, excluded from this release | Confirm permission for crops and labels |
-| Full 113,082-row instance table | 40.9 MB output and potentially derived site data | Deposit separately or publish a documented compressed archive |
+## Full inputs and separate deposition
 
-No repository identifier, DOI, licence, embargo or access condition is invented here. These fields must be completed before public release.
+| Item | Access / current status |
+|---|---|
+| Study-site DOM and registered point clouds | Author confirms study-data sharing; full raw inputs are large and will be archived separately. No public archive or DOI yet. |
+| Full 113,082-row candidate inventory, mask arrays and other derived geometry records | Not yet deposited in full; compact reported summaries and the 69,433-row calibration replay features are included. |
+| UAV training images, labels and segmentation checkpoint | Not bundled here. Confirm applicable third-party training-source and model distribution terms and archive separately. The checkpoint checksum is recorded. |
+| External CT meshes (L01 and T01) | Original dataset: Čapek, D. (2025), [3D shape models of meteoroid and terrestrial rock fragments (OBJ format), v1.0](https://doi.org/10.5281/zenodo.14850374), Zenodo, CC BY 4.0. Download original files from the source repository; the derived records in this repository were reconstructed from the selected meshes with the paper's scaling and grid settings. |
 
-## Recommended final arrangement
-
-Use GitHub for source code, compact metadata and small result summaries. Put large rasters, point clouds, CT meshes, training data and the full instance table in a suitable research data repository or an approved restricted-access archive, and connect the two records using a release tag and persistent identifier.
+Study-data sharing authorization does not by itself select a code/data license, confer third-party redistribution rights, or establish that a public archive already exists. Do not cite this private repository as an anonymous reviewer link until the authors have set the intended access route.

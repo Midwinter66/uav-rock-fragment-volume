@@ -33,7 +33,7 @@ Footprint-equivalent diameter (FED) is the diameter of a circle with the same ar
 
 ### What the evidence supports
 
-- **Mask agreement.** In three windows from another DOM at the same mine, recall on 888 partial annotations rose from 0.963 to 0.970. Mean mask IoU rose from 0.806 to 0.843 on 841 common matches. Incomplete labels preclude a full-scene precision estimate.
+- **Mask agreement.** In three 1024 × 1024 windows from a separate blast-muckpile DOM, recall on 888 partial annotations rose from 0.962 to 0.968. Mean mask IoU rose from 0.805 to 0.842 on 839 common matches (21 gained, 15 lost). Incomplete labels preclude a full-scene precision estimate.
 - **External volume accuracy.** On 69 held-out CT meshes at the baseline plane, volume MAPE was 53.59% for raw integration, 7.22% for a constant ratio and 6.08% for LightGBM. Only 24.74% of site fragments fell within all four baseline training ranges. This rose to 43.51% with perturbation training.
 - **Conditional uncertainty.** For the baseline total of 1,035.90 m³, expanded uncertainty was ±152.97 m³ with independent geometric terms across fragments and ±210.52 m³ with fully correlated terms (assumed vertical standard uncertainty 10 mm, `k = 2`). This budget excludes calibration transfer bias.
 
@@ -41,20 +41,20 @@ The totals describe the measurable subset. All three curves share the same masks
 
 ## Quick check
 
-From the repository root, run this standard-library check without a GPU or private data.
+From the repository root, run this standard-library check without a GPU or the full raw scene.
 
 ```bash
 python scripts/verify_current_results.py
 ```
 
-It checks reported values against bundled tables and recomputes selected statistics. To rerun inference or calibration, follow the [input and installation instructions](REPRODUCE.md).
+It checks reported values against bundled tables and recomputes selected statistics. The bundled [reproduction data](repro_data/README.md) also permit replaying the CT calibration scenarios from the published derived features and baseline model. The full UAV network inference still requires its checkpoint and the full scene. Follow the [reproduction guide](REPRODUCE.md).
 
 ## Paper-to-code map
 
 | Paper | Implementation | Evidence |
 |---|---|---|
 | Sections 2.2–2.3, 3.2 | [Tiling](src/rockseg/tiling.py), [segmentation](src/rockseg/segmentation.py), [fusion](src/rockseg/fusion.py) | [Full DOM run](results/multiscale_fusion_manifest.json) |
-| Section 3.1, Fig. 7 | [Native-window validation](src/validation/run_native_1024.py) | [Paired evaluation](results/reference_annotation_evaluation/experiment_report_formal.md) |
+| Section 3.1, Figs. 7–8 | [Native-window validation](src/validation/run_native_1024.py) | [Paired evaluation](results/reference_annotation_evaluation/experiment_report_formal.md) |
 | Sections 2.4–2.5, 3.3 | [Geometry and integration](src/volume_measurement/run_geometry_gate.py), [descriptors](src/volume_measurement/shape_features.py) | [Site summary](results/site_volume_results.json) |
 | Sections 2.6, 3.4, Table 1 | [Build CT data](src/volume_measurement/build_ct_dataset.py), [train baseline](src/volume_measurement/train_volume_correction.py) | [CT predictions](results/ct_test_predictions.csv) |
 | Tables S4–S5 | [Generate plane shifts](scripts/build_plane_variants.py), [compare models](scripts/replay_calibration.py) | [CT errors](results/calibration_sensitivity/ct_sensitivity.csv), [feature coverage](results/calibration_sensitivity/shift_coverage.csv) |
@@ -69,11 +69,12 @@ It checks reported values against bundled tables and recomputes selected statist
 | [scripts](scripts/) | Snapshot checks, CT variants and calibration replay |
 | [configs](configs/) | Experiment settings and input paths |
 | [results](results/) | Compact CSV and JSON tables for the paper |
-| [models](models/) | Checkpoint checksum and access notes |
+| [repro_data](repro_data/) | Three native evaluation crops and annotations, CT shift records, site features and baseline LightGBM model |
+| [models](models/) | Segmentation checkpoint checksum and access notes |
 | [docs](docs/) | Workflow illustration |
 
 ## Access and citation
 
-The [data inventory](DATA_AVAILABILITY.md) identifies the inputs required for independent runs. Raw imagery, point clouds, training labels, full site features and trained weights are outside this repository. See the [CT source dataset](https://doi.org/10.5281/zenodo.14850374) and [licence status](LICENSE_STATUS.md).
+The [data inventory](DATA_AVAILABILITY.md) identifies the inputs required for independent runs. The author has confirmed that study data can be shared. This repository contains compact results and the derived calibration and native-window evaluation inputs. Full-scene imagery and point clouds, training data and the segmentation checkpoint are not deposited here yet; a separate archive and applicable reuse terms will be documented. See the [CT source dataset](https://doi.org/10.5281/zenodo.14850374) and [licence status](LICENSE_STATUS.md).
 
 When referring to these results, use the manuscript title above and record the Git commit used for the analysis.

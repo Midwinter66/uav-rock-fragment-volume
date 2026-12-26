@@ -1,16 +1,16 @@
 # Reproducing the muckpile measurements
 
-Start in the repository root. Choose the question you want to check. The three annotation windows come from another DOM at the same mine. They test segmentation and do not supply the fragments in Table 2.
+Start in the repository root. Choose the question you want to check. The three annotation windows come from a separate blast-muckpile DOM. They test segmentation and do not supply the fragments in Table 2.
 
 | Goal | Required inputs | Start here |
 |---|---|---|
 | Check the reported numbers | Repository and Python standard library | [Snapshot check](#snapshot-check) |
-| Reproduce the three volume estimates and FED curves | Two derived CSVs and a baseline model | [Calibration replay](#calibration-replay) |
+| Reproduce the three volume estimates and FED curves | Bundled compressed CSVs and baseline model | [Calibration replay](#calibration-replay) |
 | Rebuild CT training records | Original meshes and the rock-level split | [CT reconstruction](#ct-reconstruction) |
-| Repeat the mask comparison | Three labelled windows and segmentation weights | [Figure 7](#figure-7) |
+| Repeat the mask comparison | Bundled three labelled windows and separately supplied segmentation weights | [Figures 7–8](#figures-78) |
 | Rebuild site measurements | Site DOM, point clouds, inventory, gate labels and calibration files | [Site measurements](#site-measurements) |
 
-The [data inventory](DATA_AVAILABILITY.md) lists access restrictions. Only the first route runs with the repository alone. Write new runs under `outputs/` and keep [the reference results](results/) unchanged.
+The [data inventory](DATA_AVAILABILITY.md) lists access restrictions. The snapshot check runs with the repository alone. Calibration replay also runs with the bundled inputs once the scientific Python dependencies are installed. Write new runs under `outputs/` and keep [the reference results](results/) unchanged.
 
 ## Snapshot check
 
@@ -18,7 +18,7 @@ The [data inventory](DATA_AVAILABILITY.md) lists access restrictions. Only the f
 python scripts/verify_current_results.py
 ```
 
-Look for `Snapshot verification passed.` The script checks 27 items. It counts matched references, computes mean IoU on common matches and sums size-bin volumes. For quantities such as expanded uncertainty it checks saved values against manuscript numbers. It does not run the networks or reconstruct surfaces.
+Look for `Snapshot verification passed.` The script checks reported counts, mean IoU, FED groups, subarea results, and other headline statistics. It counts matched references, computes mean IoU on common matches and sums size-bin volumes. For quantities such as expanded uncertainty it checks saved values against manuscript numbers. It does not run the networks or reconstruct surfaces.
 
 ## Environment for reruns
 
@@ -47,18 +47,18 @@ Record the commit and installed versions when comparing runs. The perturbation r
 
 **Question.** How do two models trained with different CT reference planes change the volume assigned to the same site fragments?
 
-Provide these inputs locally. The paths are examples for this command.
+These inputs are bundled in this repository; use the following paths.
 
 | Path | Required contents |
 |---|---|
-| `outputs/ct/planes465.csv` | Six rows per CT rock, one per plane shift. Include `sample_id`, `split`, `pct`, `true`, `raw`, `target` and the four descriptors. |
-| `data/site_features.csv` | 69,433 unique `instance_id` values, `FED_m`, `V_replay` (raw m³), `V_est_m3` (baseline m³) and the four descriptors. |
-| `outputs/baseline/lightgbm_4feat_model.txt` | The baseline model from the same split used to generate the site estimates. |
+| `repro_data/calibration/planes465.csv.gz` | Six rows per CT rock, one per plane shift. Include `sample_id`, `split`, `pct`, `true`, `raw`, `target` and the four descriptors. |
+| `repro_data/calibration/site_features.csv.gz` | 69,433 unique `instance_id` values, `FED_m`, `V_replay` (raw m³), `V_est_m3` (baseline m³) and the four descriptors. |
+| `repro_data/calibration/lightgbm_4feat_model.txt` | The baseline model from the same split used to generate the site estimates. |
 
 The model inputs, in order, are `H_std_norm` (relative height dispersion), `fill_ratio` (volume filling ratio), `solidity` (footprint solidity) and `compactness` (normalized boundary length).
 
 ```bash
-python scripts/replay_calibration.py --planes outputs/ct/planes465.csv --site data/site_features.csv --baseline outputs/baseline/lightgbm_4feat_model.txt --out outputs/check
+python scripts/replay_calibration.py --planes repro_data/calibration/planes465.csv.gz --site repro_data/calibration/site_features.csv.gz --baseline repro_data/calibration/lightgbm_4feat_model.txt --out outputs/check
 ```
 
 The [replay script](scripts/replay_calibration.py) fits the perturbation model and checks the supplied baseline predictions against the site table. It predicts one ratio per fragment. Multiply each raw volume by its own ratio before summing. A single multiplier for the whole inventory would cancel out of the normalized distribution.
@@ -91,9 +91,9 @@ python scripts/build_plane_variants.py --meshes data/meshes --dataset data/ct --
 
 Return to [calibration replay](#calibration-replay) when the site feature table is available.
 
-## Figure 7
+## Figures 7–8
 
-Provide `models/segmentation_checkpoint.pt` and verify its [SHA-256](models/segmentation_checkpoint.sha256). Place 1024 × 1024 PNGs in `data/reference_annotation/crops/` and matching LabelMe JSONs in `data/reference_annotation/annotations/`. Use these three stems:
+Provide `models/segmentation_checkpoint.pt` and verify its [SHA-256](models/segmentation_checkpoint.sha256). The exact 1024 × 1024 PNGs and LabelMe annotations are bundled under `repro_data/reference_annotation/crops/` and `repro_data/reference_annotation/annotations/`. The three stems are:
 
 ```text
 far_scale_id81_x819_y8190_crop1024
@@ -105,19 +105,19 @@ far_scale_id188_x3276_y18837_crop1024
 python src/validation/run_native_1024.py
 ```
 
-The native windows span 10.24 m at 10 mm per pixel. The 480 × 480 grid is for mask matching only. At confidence ≥ 0.25 and mask IoU ≥ 0.50, compare `outputs/validation_1024/summary_1024.json` with the [reference summary](results/reference_annotation_evaluation/experiment_report_formal_operating.json).
+The native windows span 10.24 m at 10 mm per pixel. Mask matching is performed on the original 1024 × 1024 pixel grid. At confidence ≥ 0.25 and mask IoU ≥ 0.50, compare `outputs/validation_1024/summary_1024.json` with the [reference summary](results/reference_annotation_evaluation/experiment_report_formal_operating.json).
 
 | Check | Coarse | Multiscale |
 |---|---:|---:|
 | Candidates | 1,472 | 4,427 |
-| Matched out of 888 | 855 | 861 |
-| Mean IoU on 841 common matches | 0.806 | 0.843 |
+| Matched out of 888 | 854 | 860 |
+| Mean IoU on 839 common matches | 0.805 | 0.842 |
 
-The 20 new matches and 14 lost matches give a net gain of six. Unmatched candidates can include unlabelled fragments. Use [recall by FED group](results/reference_annotation_evaluation/fed_group_metrics_formal_operating.csv) with its sample counts.
+The 21 new matches and 15 lost matches give a net gain of six. Unmatched candidates can include unlabelled fragments. Use [recall by FED group](results/reference_annotation_evaluation/fed_group_metrics_formal_operating.csv) with its sample counts.
 
 ## Site measurements
 
-**Stages 1–2.** To rerun the full DOM, configure [MultiScaleRockDetectionPipeline](src/rockseg/pipeline.py) with the site DOM, checkpoint and [recorded fusion settings](results/multiscale_fusion_manifest.json). Call `run()` with a fresh output directory. The reference counts are 336,941 raw predictions, 205,447 within-scale instances and 113,082 final candidates. This is a Python API. The Figure 7 command only processes the three evaluation windows.
+**Stages 1–2.** To rerun the full DOM, configure [MultiScaleRockDetectionPipeline](src/rockseg/pipeline.py) with the site DOM, checkpoint and [recorded fusion settings](results/multiscale_fusion_manifest.json). Call `run()` with a fresh output directory. The reference counts are 336,941 raw predictions, 205,447 within-scale instances and 113,082 final candidates. This is a Python API. The Figures 7–8 command only processes the three evaluation windows.
 
 **Stages 3–4.** The [geometry script](src/volume_measurement/run_geometry_gate.py) reads these paths relative to the repository root:
 
