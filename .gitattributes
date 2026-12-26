@@ -1,3 +1,6 @@
 # Preserve original input checksums on Windows, Linux and archive downloads.
 repro_data/calibration/lightgbm_4feat_model.txt -text
 repro_data/reference_annotation/annotations/*.json -text
+repro_data/site_inventory/fusion_manifest.json -text
+repro_data/site_inventory/*.npz -text
+repro_data/site_inventory/*.gz -text
