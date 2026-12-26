@@ -12,6 +12,10 @@ Start in the repository root. Choose the question you want to check. The three a
 
 The [data inventory](DATA_AVAILABILITY.md) lists access restrictions. The snapshot check runs with the repository alone. Calibration replay also runs with the bundled inputs once the scientific Python dependencies are installed. Write new runs under `outputs/` and keep [the reference results](results/) unchanged.
 
+## Visual audit
+
+Use the [visual result walkthrough](docs/RESULTS_WALKTHROUGH.md) to inspect intermediate evidence and the corresponding source files before rerunning any experiment. Generate the standalone HTML with python scripts/render_result_audit.py.
+
 ## Snapshot check
 
 ```bash

@@ -39,6 +39,10 @@ Footprint-equivalent diameter (FED) is the diameter of a circle with the same ar
 
 The totals describe the measurable subset. All three curves share the same masks, site reference planes and FED values. Their agreement on this muckpile does not establish field accuracy.
 
+## Visual evidence and audit
+
+[**Open the step-by-step visual audit**](docs/RESULTS_WALKTHROUGH.md) — actual manuscript figures, stage counts, subarea metrics, calibration checks and linked implementation at every step. Generate a standalone review page with the command in the walkthrough.
+
 ## Quick check
 
 From the repository root, run this standard-library check without a GPU or the full raw scene.
