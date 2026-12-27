@@ -8,6 +8,6 @@ The JSON and CSV files in this directory are compact snapshots of the result cha
 - `ct_test_predictions.csv`: test-set predictions underlying the external CT metrics.
 - `reference_annotation_evaluation/`: formal native 1024 × 1024 fixed-operating-point tables, including paired and per-subarea results.
 
-The full 113,082-row instance table and raw prediction folders are not included in this GitHub candidate. The author has confirmed study-data sharing; deposit the full scene and inventory separately. The derived 69,433-row site features and CT replay inputs are included in [repro_data](../repro_data/).
+The [study inventory](../repro_data/site_inventory/) contains 113,082 candidates. The [site data release](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-site-data) supplies both orthophotos and the two study-area point-cloud blocks. Raw prediction folders are not included. The derived 69,433-row site features and CT replay inputs are included in [repro_data](../repro_data/).
 
 See [calibration sensitivity](calibration_sensitivity/) for Table 2 and Tables S4–S7. The site JSON reports baseline uncertainty only.

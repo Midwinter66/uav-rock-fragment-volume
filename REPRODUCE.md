@@ -123,6 +123,8 @@ The 21 new matches and 15 lost matches give a net gain of six. Unmatched candida
 
 **Stages 1–2.** To rerun the full DOM, configure [MultiScaleRockDetectionPipeline](src/rockseg/pipeline.py) with the site DOM, checkpoint and [recorded fusion settings](results/multiscale_fusion_manifest.json). Call `run()` with a fresh output directory. The reference counts are 336,941 raw predictions, 205,447 within-scale instances and 113,082 final candidates. This is a Python API. The Figures 7–8 command only processes the three evaluation windows.
 
+Download [Study_DOM.zip, BlockB.laz and BlockY.laz](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-site-data). Extract the contents of study_area/ into data/study_site/ and place both LAZ files in data/study_site/point_cloud/. Keep Validation_DOM.zip separate. The validation orthophoto is not an input to the volume estimates.
+
 **Stages 3–4.** The [geometry script](src/volume_measurement/run_geometry_gate.py) reads these paths relative to the repository root:
 
 ```text
