@@ -97,7 +97,7 @@ Return to [calibration replay](#calibration-replay) when the site feature table 
 
 ## Figures 7–8
 
-Provide `models/segmentation_checkpoint.pt` and verify its [SHA-256](models/segmentation_checkpoint.sha256). The exact 1024 × 1024 PNGs and LabelMe annotations are bundled under `repro_data/reference_annotation/crops/` and `repro_data/reference_annotation/annotations/`. The three stems are:
+Download the [segmentation checkpoint](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-segmentation-model), place it at `models/segmentation_checkpoint.pt` and verify its [SHA-256](models/segmentation_checkpoint.sha256). The exact 1024 × 1024 PNGs and LabelMe annotations are bundled under `repro_data/reference_annotation/crops/` and `repro_data/reference_annotation/annotations/`. The three stems are:
 
 ```text
 far_scale_id81_x819_y8190_crop1024

@@ -79,6 +79,6 @@ It checks reported values against bundled tables and recomputes selected statist
 
 ## Access and citation
 
-The repository includes the [full derived inventory](repro_data/site_inventory/), validation annotations, CT-derived calibration inputs and analysis results. The former global-coordinate field-data download has been withdrawn; a local-coordinate replacement is being prepared. The exact segmentation checkpoint is prepared separately and is not yet available for download. The [original CT meshes](https://doi.org/10.5281/zenodo.14850374) are available from Zenodo. See the [data inventory](DATA_AVAILABILITY.md) and [license notes](LICENSE_STATUS.md).
+The repository includes the [full derived inventory](repro_data/site_inventory/), validation annotations, CT-derived calibration inputs and analysis results. The former global-coordinate field-data download has been withdrawn; a local-coordinate replacement is being prepared. The exact segmentation checkpoint is available from [GitHub Releases](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-segmentation-model). The [original CT meshes](https://doi.org/10.5281/zenodo.14850374) are available from Zenodo. See the [data inventory](DATA_AVAILABILITY.md) and [license notes](LICENSE_STATUS.md).
 
 When referring to these results, use the manuscript title above and record the Git commit used for the analysis.

@@ -1,6 +1,6 @@
 # License status
 
-The repository's source code (src/, scripts/ and associated configuration) is licensed under the GNU Affero General Public License, version 3 (see [LICENSE](LICENSE)). The exact YOLO11m-seg checkpoint is prepared for separate distribution under the same license; it is not yet downloadable. See [model notes](models/README.md).
+The repository's source code (src/, scripts/ and associated configuration) is licensed under the GNU Affero General Public License, version 3 (see [LICENSE](LICENSE)). The exact YOLO11m-seg checkpoint is distributed under the same license through [GitHub Releases](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-segmentation-model). See [model notes](models/README.md).
 
 The previous original-coordinate field-data download was withdrawn. A replacement containing only relative local metric coordinates is being prepared for author-approved publication. Withdrawal does not revoke any rights already granted to previous recipients under CC BY 4.0. The software license does not license the field data, external training imagery, labels, manuscript figures, or third-party data; their applicable terms are separate.
 
