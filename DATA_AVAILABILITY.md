@@ -1,6 +1,6 @@
 # Data and model availability
 
-Download the [field observations](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-site-data) from GitHub Releases. The [analysis snapshot](https://github.com/Midwinter66/uav-rock-fragment-volume/tree/a68a979bfd2de8d9748d81ae2b14f1125bb25974) contains the study code and derived records.
+Download the [field observations](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-site-data) from GitHub Releases. The [analysis snapshot](https://github.com/Midwinter66/uav-rock-fragment-volume/tree/e8c58c91ed21e8bf3f27795e62a43050c569813f) contains the study code and derived records.
 
 ## Included in the current repository
 
