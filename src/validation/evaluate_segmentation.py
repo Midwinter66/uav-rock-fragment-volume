@@ -80,12 +80,14 @@ def fixed_eval(gt_masks: list[np.ndarray], preds: list[dict[str, Any]], shape: t
     return ev.evaluate_matrix(fast_iou_matrix(gm, pm), scores, 0.50)
 
 
-def main() -> None:
+def main(device_override: str | None = None) -> None:
+    if OUT_DIR.exists() and any(OUT_DIR.iterdir()):
+        raise FileExistsError(f"Refusing to overwrite {OUT_DIR}")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     t_start = time.perf_counter()
     import torch
 
-    device = "0" if torch.cuda.is_available() else "cpu"
+    device = device_override or ("0" if torch.cuda.is_available() else "cpu")
     print(f"Using torch={torch.__version__}, cuda={torch.cuda.is_available()}, device={device}", flush=True)
 
     predictor = SegmentationPredictor(str(MODEL_PATH), IMGSZ, device=device)
@@ -243,7 +245,8 @@ def main() -> None:
     s_ious = np.array([r["single_iou"] for r in both], dtype=float)
     m_ious = np.array([r["multi_iou"] for r in both], dtype=float)
     per_subarea_iou = []
-    for idx, image_id in enumerate(IMAGE_IDS, 1):
+    for image_id in IMAGE_IDS:
+        idx = ev.IMAGE_IDS.index(image_id) + 1
         sub = [r for r in both if r["image_id"] == image_id]
         si = np.array([r["single_iou"] for r in sub], dtype=float)
         mi = np.array([r["multi_iou"] for r in sub], dtype=float)
@@ -300,4 +303,18 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--image-id", action="append", choices=IMAGE_IDS,
+                        help="Evaluate one or more recorded windows; default: all three.")
+    parser.add_argument("--out", type=Path, default=OUT_DIR,
+                        help="New directory for predictions and metrics.")
+    parser.add_argument("--device", default=None,
+                        help="Inference device, for example cpu or 0; default: automatic.")
+    args = parser.parse_args()
+    IMAGE_IDS = args.image_id or IMAGE_IDS
+    if len(IMAGE_IDS) != len(set(IMAGE_IDS)):
+        parser.error("Each image ID may be selected only once.")
+    OUT_DIR = args.out
+    main(args.device)

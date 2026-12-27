@@ -1,8 +1,8 @@
 {
-  "dom": "D:\\github_project\\image_segment\\DOM_Space_message_val\\docs\\data\\dom2\\DOM.tif",
-  "model": "D:\\github_project\\image_segment\\DOM_Space_message_val\\models\\best.pt",
-  "output": "D:\\github_project\\image_segment\\DOM_Space_message_val\\output\\dom2_cascade_maxdet1000_20261019",
-  "raw_cache": "D:\\github_project\\image_segment\\DOM_Space_message_val\\output\\det_cache_maxdet1000_20261019",
+  "dom": "REDACTED_STUDY_SITE_DOM",
+  "model": "REDACTED_SEGMENTATION_CHECKPOINT",
+  "output": "CURRENT_FROZEN_2D_OUTPUT",
+  "raw_cache": "REDACTED_RAW_PREDICTION_CACHE",
   "config": {
     "gsd_m_per_px": 0.01,
     "confidence_threshold": 0.25,

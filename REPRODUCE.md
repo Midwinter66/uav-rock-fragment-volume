@@ -93,6 +93,13 @@ python scripts/prepare_ct_plane_shifts.py --meshes data/meshes --dataset data/ct
 3. **Vary the reference plane.** Raise it by a fraction of the original maximum height and clamp negative heights to zero. Recompute the integral, descriptors and target while keeping footprint and closed volume fixed. Training and validation use 0%, 10%, 20% and 30% (1,304 and 280 records). The 15% and 25% levels are diagnostic only.
 4. **Compare results.** Check `outputs/baseline/test_predictions_4feat.csv` against [the 69 CT predictions](results/ct_test_predictions.csv). The unshifted test MAPEs are 53.59% for the raw integral, 7.22% for the training-set constant and 6.08% for LightGBM. The same test rocks were reused for exploratory sensitivity analysis.
 
+To retrain the baseline correction from the deposited CT descriptor records without reconstructing every mesh, run:
+```bash
+python scripts/prepare_ct_training_records.py --planes repro_data/calibration/planes465.csv.gz --out outputs/ct_records
+python src/volume_measurement/train_volume_correction.py --data-dir outputs/ct_records --output-dir outputs/baseline_from_records
+```
+This uses the same 465 unshifted CT records and original rock-level partition. It tests the calibration training step, not CT surface reconstruction.
+
 Return to [calibration replay](#calibration-replay) when the site feature table is available.
 
 ## Figures 7–8
@@ -109,6 +116,12 @@ far_scale_id188_x3276_y18837_crop1024
 python src/validation/evaluate_segmentation.py
 ```
 
+For a faster smoke test, evaluate only the first window with CPU inference and a separate output directory:
+```bash
+python src/validation/evaluate_segmentation.py --image-id far_scale_id81_x819_y8190_crop1024 --device cpu --out outputs/validation_smoke
+```
+The one-window test processes all three physical scales and the same fusion and matching functions. It is not the full three-window evaluation.
+
 The native windows span 10.24 m at 10 mm per pixel. Mask matching is performed on the original 1024 × 1024 pixel grid. At confidence ≥ 0.25 and mask IoU ≥ 0.50, compare `outputs/validation_1024/summary_1024.json` with the [reference summary](results/reference_annotation_evaluation/experiment_report_formal_operating.json).
 
 | Check | Coarse | Multiscale |
@@ -121,7 +134,7 @@ The 21 new matches and 15 lost matches give a net gain of six. Unmatched candida
 
 ## Site measurements
 
-**Stages 1–2.** The local-coordinate field observations are pending release. When available, extract the contents of Study_DOM.zip (study_area/) into data/study_site/ and place both LAZ files in data/study_site/point_cloud/. Keep the validation orthophoto separate. The original-georeferenced download has been withdrawn. The current bundled inventory and derived calibration records support the snapshot and replay checks without those files.
+**Stages 1–2.** Download the [local-coordinate field observations](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-local-field-data) and verify each asset against the [SHA-256 manifest](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/download/v1.0.0-local-field-data/SHA256SUMS.txt). Extract the **contents** of the `study_area/` folder from `Study_DOM.zip` so that `data/study_site/DOM.tif` and `data/study_site/DOM.tfw` exist directly at those paths (not in a nested folder). Put `BlockB.laz` and `BlockY.laz` in `data/study_site/point_cloud/`. Extract the contents of `validation_area/` from `Validation_DOM.zip` into a separate directory; it is not part of the study-area volume inventory. The original-georeferenced download has been withdrawn. The current bundled inventory and derived calibration records support the snapshot and replay checks without those files.
 
 With the matching segmentation checkpoint available locally, inspect the study configuration and run the 2D pipeline:
 
@@ -140,8 +153,18 @@ python src/volume_measurement/measure_fragments.py --inventory-dir repro_data/si
 
 The default model and held-out prediction file are the bundled baseline LightGBM and its 69 CT test predictions. To use a newly reconstructed CT model, pass `--model outputs/baseline/lightgbm_4feat_model.txt --model-test outputs/baseline/test_predictions_4feat.csv`. The legacy labels are used only for comparison, not as new geometric measurements.
 
+For a bounded geometry smoke test instead of the full inventory:
+```bash
+python scripts/check_geometry_sample.py --out outputs/geometry_smoke
+```
+This selects one estimable fragment in each of six FED classes and one in each of five excluded statuses. It decodes the released LAZ blocks and uses the complete deposited mask union but retains only the points needed for the eleven selected queries. It checks metadata, reruns geometric screening and volume integration, applies the baseline model, and reports per-fragment differences. The sample totals are not the whole-site volumes. Use `--metadata-only` for the header and world-file check alone.
+
 Check `outputs/site/instance_metrics.csv` and `outputs/site/summary.json`. Of 101,242 retained candidates, 69,433 met the criteria for surface integration. Excluded objects receive no volume. The aggregate summary cannot reconstruct the per-fragment feature table. Use a fresh output directory and keep the deposited data unchanged.
 
 **Stages 5–6.** Use [calibration replay](#calibration-replay) with the separately prepared feature table. The baseline uncertainty calculation holds individual correction ratios fixed during geometric propagation. At 10 mm assumed vertical standard uncertainty, the 7.38% external CT residual proxy contributes 76.48 m³ in both correlation scenarios. With `k = 2`, the expanded uncertainties are 152.97 and 210.52 m³. These exclude unmeasured site transfer bias.
 
-[Feature coverage](results/calibration_sensitivity/shift_coverage.csv), [size-bin volumes](results/calibration_sensitivity/fed_bins.csv) and [shared-pixel allocation](results/calibration_sensitivity/overlap_summary.csv) are supplied as summaries. The replay command does not regenerate those diagnostics. See [table definitions](results/calibration_sensitivity/README.md).
+After calibration replay, recompute feature coverage, size-bin volumes and the duplicate grid-cell count:
+```bash
+python scripts/reproduce_supplement.py --shifted-model outputs/check/perturbed.txt --out outputs/supplement
+```
+The separate [shared-pixel volume allocation](results/calibration_sensitivity/overlap_summary.csv) is supplied as a result summary. Recomputing its volume reallocation independently requires rerunning the affected per-fragment surfaces on the full field inputs; the public helper above verifies the duplicate count but does not claim to repeat that reallocation. See [table definitions](results/calibration_sensitivity/README.md).

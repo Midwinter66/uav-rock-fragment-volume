@@ -305,7 +305,7 @@ def fed_group(fed: float) -> str:
 
 def paired_rows(gt_masks_by_image: dict[str, list[np.ndarray]], gt_meta: dict[str, list[dict[str, Any]]], single: dict[str, list[dict[str, Any]]], multi: dict[str, list[dict[str, Any]]], shapes: dict[str, tuple[int, int]]) -> list[dict[str, Any]]:
     rows = []
-    for image_id in IMAGE_IDS:
+    for image_id in gt_masks_by_image:
         gm = downsample_masks(gt_masks_by_image[image_id], EVAL_SIZE)
         for method_name, pred_store in [("single", single), ("multi", multi)]:
             preds = pred_store[image_id]
