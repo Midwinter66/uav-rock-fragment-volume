@@ -1,6 +1,6 @@
-"""Historical helper for paired single-scale vs physical-scale validation.
+"""Mask matching and paired evaluation for single-scale and multiscale segmentation.
 
-For the paper use run_native_1024.py, which sets EVAL_SIZE to 1024 and uses
+For the paper use evaluate_segmentation.py, which sets EVAL_SIZE to 1024 and uses
 the final fixed-operating-point comparison; this standalone legacy harness
 is not the reference run.
 
@@ -345,4 +345,4 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 if __name__ == "__main__":
-    raise SystemExit("Use python src/validation/run_native_1024.py for Section 3.1.")
+    raise SystemExit("Use python src/validation/evaluate_segmentation.py for Section 3.1.")

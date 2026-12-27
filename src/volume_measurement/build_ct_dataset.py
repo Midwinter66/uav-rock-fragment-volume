@@ -1,7 +1,7 @@
-"""Build the T01 + L01 V2 shape-aware dataset.
+"""Build the T01 and L01 CT calibration dataset.
 
 This script only constructs reusable dataset artifacts. It reuses the
-current V2 feature implementation from ``enhance_shape_aware.py`` and
+current V2 feature implementation from ``ct_surface_calibration.py`` and
 does not train a model.
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from volume_measurement.enhance_shape_aware import (
+from volume_measurement.ct_surface_calibration import (
     compute_mesh_volume,
     extract_descriptors,
     load_obj_simple,

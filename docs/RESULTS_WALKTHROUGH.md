@@ -68,7 +68,7 @@ The 888 references in three native 1024 × 1024 windows are incomplete. One-to-o
 
 **Audit check:** 854 vs 860 matches; 839 common, 21 gained, 15 lost, 13 neither. Common IoU 0.805013 → 0.841979.
 
-[Native-grid evaluation](../src/validation/run_native_1024.py) | [Exact validation inputs](../repro_data/reference_annotation/) | [All paired rows](../results/reference_annotation_evaluation/paired_instance_analysis_formal_operating.csv) | [FED-group metrics](../results/reference_annotation_evaluation/fed_group_metrics_formal_operating.csv)
+[Native-grid evaluation](../src/validation/evaluate_segmentation.py) | [Exact validation inputs](../repro_data/reference_annotation/) | [All paired rows](../results/reference_annotation_evaluation/paired_instance_analysis_formal_operating.csv) | [FED-group metrics](../results/reference_annotation_evaluation/fed_group_metrics_formal_operating.csv)
 
 ## 04 · 2D–3D association and physical integration
 
@@ -91,7 +91,7 @@ Associate the final mask with registered points, fit a robust local reference pl
 
 **Audit check:** The examples are actual manuscript panels. The full site point-cloud/mesh reconstruction is not rerun by this audit.
 
-[Geometric screening and integration](../src/volume_measurement/run_geometry_gate.py) | [Shape descriptors](../src/volume_measurement/shape_features.py) | [Archived parameters and status](../results/site_volume_results.json)
+[Geometric screening and integration](../src/volume_measurement/measure_fragments.py) | [Shape descriptors](../src/volume_measurement/shape_features.py) | [Archived parameters and status](../results/site_volume_results.json)
 
 ## 05 · Geometric screening and volume quality
 
@@ -111,7 +111,7 @@ The ground-like screen rejects large candidates with insufficient relief; retain
 
 **Audit check:** 113,082 = 11,840 + 101,242; 101,242 = 31,809 + 69,433. Only the estimable subset enters individual-volume statistics.
 
-[Per-status summary](../results/site_volume_results.json) | [Screening code](../src/volume_measurement/run_geometry_gate.py)
+[Per-status summary](../results/site_volume_results.json) | [Screening code](../src/volume_measurement/measure_fragments.py)
 
 ## 06 · External CT calibration and reference-plane sensitivity
 
@@ -136,7 +136,7 @@ Rock-level split: 326 training, 70 validation, 69 held-out meshes. The baseline 
 
 **Audit check:** Fresh replay selected 159 boosting iterations and matched every saved sensitivity column. CT errors do not establish absolute site-volume accuracy.
 
-[CT test predictions](../results/ct_test_predictions.csv) | [Bundled shift records and model](../repro_data/calibration/) | [Calibration replay](../scripts/replay_calibration.py) | [Full sensitivity table](../results/calibration_sensitivity/ct_sensitivity.csv)
+[CT test predictions](../results/ct_test_predictions.csv) | [Bundled shift records and model](../repro_data/calibration/) | [Calibration replay](../scripts/analyze_calibration_sensitivity.py) | [Full sensitivity table](../results/calibration_sensitivity/ct_sensitivity.csv)
 
 ## 07 · Regional volumes and size distributions
 
@@ -159,9 +159,9 @@ Use the same 69,433 fragments and their unchanged FEDs in all three volume-weigh
 ## Run the checks
 
 ```bash
-python scripts/verify_current_results.py
-python scripts/replay_calibration.py --planes repro_data/calibration/planes465.csv.gz --site repro_data/calibration/site_features.csv.gz --baseline repro_data/calibration/lightgbm_4feat_model.txt --out outputs/check
-python scripts/render_result_audit.py --output outputs/result_audit.html
+python scripts/check_results.py
+python scripts/analyze_calibration_sensitivity.py --planes repro_data/calibration/planes465.csv.gz --site repro_data/calibration/site_features.csv.gz --baseline repro_data/calibration/lightgbm_4feat_model.txt --out outputs/check
+python scripts/visualize_results.py --output outputs/result_audit.html
 ```
 
 Open the generated HTML locally for the same audit in a browser. See [REPRODUCE.md](../REPRODUCE.md) for full raw rerun requirements.

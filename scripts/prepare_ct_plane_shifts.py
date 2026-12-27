@@ -4,7 +4,7 @@ import numpy as np
 import json
 from volume_measurement import shape_features as sf
 names = ["H_std_norm", "fill_ratio", "solidity", "compactness"]
-from volume_measurement.enhance_shape_aware import load_obj_simple, compute_mesh_volume, simulate_2_5d_surface
+from volume_measurement.ct_surface_calibration import load_obj_simple, compute_mesh_volume, simulate_2_5d_surface
 from concurrent.futures import ProcessPoolExecutor
 def one(k, meshes):
     v,f=load_obj_simple(meshes/k[:3]/(k+'.obj'))

@@ -1,4 +1,4 @@
-"""Standalone shape-aware model enhancement script.
+"""CT mesh surface projection, shape descriptors and volume calibration.
 
 Lightweight version that doesn't need trimesh/pandas.
 Loads OBJ files manually, computes volumes, simulates 2.5D surfaces,

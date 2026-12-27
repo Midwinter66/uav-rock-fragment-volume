@@ -14,12 +14,12 @@ The [data inventory](DATA_AVAILABILITY.md) lists access restrictions. The snapsh
 
 ## Visual audit
 
-Use the [visual result walkthrough](docs/RESULTS_WALKTHROUGH.md) to inspect intermediate evidence and the corresponding source files before rerunning any experiment. Generate the standalone HTML with python scripts/render_result_audit.py.
+Use the [visual result walkthrough](docs/RESULTS_WALKTHROUGH.md) to inspect intermediate evidence and the corresponding source files before rerunning any experiment. Generate the standalone HTML with python scripts/visualize_results.py.
 
 ## Snapshot check
 
 ```bash
-python scripts/verify_current_results.py
+python scripts/check_results.py
 ```
 
 Look for `Snapshot verification passed.` The script checks reported counts, mean IoU, FED groups, subarea results, and other headline statistics. It counts matched references, computes mean IoU on common matches and sums size-bin volumes. For quantities such as expanded uncertainty it checks saved values against manuscript numbers. It does not run the networks or reconstruct surfaces.
@@ -62,10 +62,10 @@ These inputs are bundled in this repository; use the following paths.
 The model inputs, in order, are `H_std_norm` (relative height dispersion), `fill_ratio` (volume filling ratio), `solidity` (footprint solidity) and `compactness` (normalized boundary length).
 
 ```bash
-python scripts/replay_calibration.py --planes repro_data/calibration/planes465.csv.gz --site repro_data/calibration/site_features.csv.gz --baseline repro_data/calibration/lightgbm_4feat_model.txt --out outputs/check
+python scripts/analyze_calibration_sensitivity.py --planes repro_data/calibration/planes465.csv.gz --site repro_data/calibration/site_features.csv.gz --baseline repro_data/calibration/lightgbm_4feat_model.txt --out outputs/check
 ```
 
-The [replay script](scripts/replay_calibration.py) fits the perturbation model and checks the supplied baseline predictions against the site table. It predicts one ratio per fragment. Multiply each raw volume by its own ratio before summing. A single multiplier for the whole inventory would cancel out of the normalized distribution.
+The [replay script](scripts/analyze_calibration_sensitivity.py) fits the perturbation model and checks the supplied baseline predictions against the site table. It predicts one ratio per fragment. Multiply each raw volume by its own ratio before summing. A single multiplier for the whole inventory would cancel out of the normalized distribution.
 
 To calculate a cumulative curve, group equal FED values, sort by FED and divide cumulative volume by total volume for that scheme. P50 and P80 are the first diameters reaching 0.50 and 0.80. Compare unrounded values before rounding for display.
 
@@ -85,7 +85,7 @@ Use the T01 and L01 OBJ groups from the [external CT dataset](https://doi.org/10
 ```bash
 python src/volume_measurement/build_ct_dataset.py --source-root data/meshes --grid-res-mm 10 --scale-factor 19.696184871503984 --output-dir data/ct
 python src/volume_measurement/train_volume_correction.py --data-dir data/ct --output-dir outputs/baseline
-python scripts/build_plane_variants.py --meshes data/meshes --dataset data/ct --out outputs/ct
+python scripts/prepare_ct_plane_shifts.py --meshes data/meshes --dataset data/ct --out outputs/ct
 ```
 
 1. **Match sampling scale.** Uniformly scale mesh coordinates by the ratio of median site FED to median original CT FED (approximately 156.76 / 7.96 mm). Use the full-precision factor above. A 10 mm grid after scaling corresponds to about 0.508 mm on the original mesh. Closed reference volume scales with the cube of the factor.
@@ -106,7 +106,7 @@ far_scale_id188_x3276_y18837_crop1024
 ```
 
 ```bash
-python src/validation/run_native_1024.py
+python src/validation/evaluate_segmentation.py
 ```
 
 The native windows span 10.24 m at 10 mm per pixel. Mask matching is performed on the original 1024 × 1024 pixel grid. At confidence ≥ 0.25 and mask IoU ≥ 0.50, compare `outputs/validation_1024/summary_1024.json` with the [reference summary](results/reference_annotation_evaluation/experiment_report_formal_operating.json).
@@ -126,8 +126,8 @@ The 21 new matches and 15 lost matches give a net gain of six. Unmatched candida
 With the matching segmentation checkpoint available locally, inspect the study configuration and run the 2D pipeline:
 
 ```bash
-python scripts/run_site_inference.py --show-config
-python scripts/run_site_inference.py --output outputs/site_2d
+python scripts/segment_study_area.py --show-config
+python scripts/segment_study_area.py --output outputs/site_2d
 ```
 
 The recorded results are 336,941 raw predictions, 205,447 within-scale instances and 113,082 consolidated candidates. The script uses the settings in [the fusion manifest](results/multiscale_fusion_manifest.json), not the generic pipeline defaults.
@@ -135,7 +135,7 @@ The recorded results are 336,941 raw predictions, 205,447 within-scale instances
 **Stages 3–4.** To repeat the geometric measurements on the exact frozen masks, use the deposited inventory directly, without repeating segmentation or decompressing the archived JSON and CSV:
 
 ```bash
-python src/volume_measurement/run_geometry_gate.py --inventory-dir repro_data/site_inventory --legacy-metrics repro_data/site_inventory/site_geometry.csv.gz --output-dir outputs/site
+python src/volume_measurement/measure_fragments.py --inventory-dir repro_data/site_inventory --legacy-metrics repro_data/site_inventory/site_geometry.csv.gz --output-dir outputs/site
 ```
 
 The default model and held-out prediction file are the bundled baseline LightGBM and its 69 CT test predictions. To use a newly reconstructed CT model, pass `--model outputs/baseline/lightgbm_4feat_model.txt --model-test outputs/baseline/test_predictions_4feat.csv`. The legacy labels are used only for comparison, not as new geometric measurements.

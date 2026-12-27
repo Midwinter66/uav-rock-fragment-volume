@@ -60,7 +60,7 @@ class PipelineConfig:
 
     The generic defaults use three scales, 20% overlap and best-mask
     consolidation. The study uses the explicit settings in
-    results/multiscale_fusion_manifest.json; use scripts/run_site_inference.py
+    results/multiscale_fusion_manifest.json; use scripts/segment_study_area.py
     to reproduce that configuration.
     """
 

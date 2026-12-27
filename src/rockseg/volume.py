@@ -18,7 +18,7 @@ from typing import Sequence
 
 import numpy as np
 
-from .validation_3d import GroundDEM, PointCloudGridIndex
+from .point_cloud_screening import GroundDEM, PointCloudGridIndex
 from volume_measurement.shape_features import (
     FEATURE_NAMES,
     FeatureSchemaError,
@@ -307,7 +307,7 @@ def estimate_volumes(
     -------
     (instances_with_volume, summary)
     """
-    from .validation_3d import load_point_cloud
+    from .point_cloud_screening import load_point_cloud
 
     logger.info("=== Volume Estimation ===")
 

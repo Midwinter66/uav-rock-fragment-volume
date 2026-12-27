@@ -1,4 +1,4 @@
-"""Volume validation package for RockSeg V2 — Experiment E5.
+"""External CT calibration and site volume measurement.
 
 Validates the 2.5D-to-volume estimation pipeline using the Čapek et al. (2025)
 dataset of 868 rock fragments with watertight 3D meshes (OBJ format).

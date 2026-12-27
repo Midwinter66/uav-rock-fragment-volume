@@ -1,4 +1,4 @@
-"""Check the compact result snapshot shipped with the release candidate.
+"""Verify the measurement results and archived inputs.
 
 This is an evidence check, not a full DOM/point-cloud rerun. It uses only the
 standard library so that a reviewer can inspect the released summaries before

@@ -1,4 +1,4 @@
-"""Configuration for external volume validation (Experiment E5).
+"""Configuration for external CT volume calibration.
 
 All paths are relative to the repository root.
 """

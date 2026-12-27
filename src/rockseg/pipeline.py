@@ -228,7 +228,7 @@ def create_default_config(
     1024-pixel network input, 0.01 m/pixel GSD and 20% overlap.
     Best-mask consolidation is enabled, with within-scale and cross-scale
     thresholds of 0.50 and 0.55, respectively. For the study settings,
-    use the recorded configuration in scripts/run_site_inference.py.
+    use the recorded configuration in scripts/segment_study_area.py.
     """
     return PipelineConfig(
         dom_path=Path(dom_path),

@@ -15,7 +15,7 @@ from PIL import Image
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
-import evaluate_multiscale as ev
+import mask_evaluation as ev
 from rockseg.config import PipelineConfig, ScaleConfig, ScaleLevel  # noqa: E402
 from rockseg.fusion import cascade_deduplication, within_scale_fusion  # noqa: E402
 from rockseg.models import RockInstance, TileMetadata  # noqa: E402

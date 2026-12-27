@@ -1,4 +1,4 @@
-"""Recompute the frozen DOM2 inventory with mask-constrained heights and local ground.
+"""Measure the consolidated study-area fragments with local reference planes.
 
 This downstream-only analysis leaves the saved 2D detections and cross-scale fusion
 untouched. All detected masks are retained in the candidate inventory. Candidates
@@ -33,7 +33,7 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from rockseg.validation_3d import PointCloudGridIndex  # noqa: E402
+from rockseg.point_cloud_screening import PointCloudGridIndex  # noqa: E402
 from volume_measurement.shape_features import (  # noqa: E402
     FEATURE_NAMES,
     compute_surface_descriptors,
