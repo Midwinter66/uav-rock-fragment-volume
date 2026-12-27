@@ -6,7 +6,7 @@ RockSeg measures exposed rock fragments from UAV orthophotos and registered poin
 
 [Data and models](#data-and-models) · [Quick start](#quick-start) · [Results](#results) · [Reproduction guide](REPRODUCE.md) · [Paper-to-code map](docs/PAPER_TO_CODE.md)
 
-![Measurement workflow using UAV images, point clouds and external CT meshes](docs/assets/workflow_overview.png)
+![Measurement workflow using UAV images, point clouds and external CT meshes](https://raw.githubusercontent.com/Midwinter66/uav-rock-fragment-volume/e161a8285fe94bdfb94b6c613c3f723a7612c44a/docs/assets/workflow_overview.png)
 
 ## Data and models
 
@@ -58,9 +58,9 @@ See [REPRODUCE.md](REPRODUCE.md) for complete instructions to reconstruct CT cal
 | Baseline calibrated conditional volume | 1,035.90 m³ |
 | Maximum difference between cumulative volume-weighted FED curves | 0.438 percentage points |
 
-![External CT calibration performance and reference-plane sensitivity](docs/assets/review/fig11.png)
+![External CT calibration performance and reference-plane sensitivity](https://raw.githubusercontent.com/Midwinter66/uav-rock-fragment-volume/e161a8285fe94bdfb94b6c613c3f723a7612c44a/docs/assets/review/fig11.png)
 
-![Cumulative fragment-size distributions and volume sensitivity](docs/assets/review/fig12.png)
+![Cumulative fragment-size distributions and volume sensitivity](https://raw.githubusercontent.com/Midwinter66/uav-rock-fragment-volume/e161a8285fe94bdfb94b6c613c3f723a7612c44a/docs/assets/review/fig12.png)
 
 The external CT calibration does not establish absolute field-volume accuracy. The three volume scenarios use the same measurable rock inventory; their totals and normalized size distributions describe that subset.
 
