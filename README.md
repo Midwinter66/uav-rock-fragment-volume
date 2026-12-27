@@ -2,9 +2,9 @@
 
 [Check the results](#quick-check) · [Reproduction guide](REPRODUCE.md) · [Paper-to-code map](#paper-to-code-map) · [Data access](DATA_AVAILABILITY.md)
 
-A drone survey shows the exposed surfaces of a blast muckpile. It cannot show where each fragment ends beneath its neighbours. **How much does that missing geometry matter when estimating total volume and the size distribution of the fragments?**
+This repository accompanies a study of UAV orthophoto and registered point-cloud measurements of exposed rock fragments in blast muckpiles. It contains the analysis code, fixed measurement records and reproducibility checks.
 
-We held the same 69,433 measurable fragments fixed and changed how we estimated their volumes. The two CT calibrations gave totals that differed by **52.57%** relative to the baseline. Across three weighting schemes, the largest gap between cumulative size distributions was only **0.438 percentage points**.
+For the same 69,433 measurable fragments, the two CT calibration assumptions yield aggregate volume estimates that differ by 52.57% relative to the baseline. Across the three volume-weighting schemes, the maximum cumulative size-distribution difference is 0.438 percentage points.
 
 ## How the measurement works
 

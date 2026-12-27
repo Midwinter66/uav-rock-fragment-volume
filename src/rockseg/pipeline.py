@@ -224,13 +224,11 @@ def create_default_config(
 ) -> PipelineConfig:
     """Create a default pipeline configuration with 3 scales.
 
-    Defaults (confirmed by user):
-
-    * 3 scales: coarse (10.24 m), medium (5.12 m), fine (2.56 m)
-    * N = 1024, GSD = 0.01 m/pixel
-    * overlap = 20 %
-    * canonical mask = best mask
-    * within-scale threshold = 0.50, cross-scale threshold = 0.45
+    These generic defaults use 10.24, 5.12 and 2.56 m tiles, a
+    1024-pixel network input, 0.01 m/pixel GSD and 20% overlap.
+    Best-mask consolidation is enabled, with within-scale and cross-scale
+    thresholds of 0.50 and 0.55, respectively. For the study settings,
+    use the recorded configuration in scripts/run_site_inference.py.
     """
     return PipelineConfig(
         dom_path=Path(dom_path),

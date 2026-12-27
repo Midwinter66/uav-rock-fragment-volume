@@ -1,27 +1,20 @@
 schema_version: "1.0"
 updated: "2026-12-26"
 project_root: "."
-purpose: "记录当前论文工程的唯一证据入口，不复制大型原始数据。"
-governance_status: "PAPER_RESULT_CHAIN_RECALIBRATED"
-manuscript_editing_allowed: true
-large_scale_rerun_allowed: false
-source_of_truth:
-  current_numeric_results:
-    - "results/site_volume_results.json"
-    - "repro_data/calibration/site_features.csv.gz"
-    - "repro_data/calibration/planes465.csv.gz"
-    - "results/site_instance_metrics.csv.gz (full inventory, to be deposited separately)"
-  current_2d_manifest: "results/multiscale_fusion_manifest.json"
-  external_dataset: "data/external_ct/current_dataset/"
-  external_model: "repro_data/calibration/lightgbm_4feat_model.txt"
-  current_method_code:
-    - "src/rockseg/config.py"
-    - "src/rockseg/fusion.py"
-    - "src/volume_measurement/run_geometry_gate.py"
-  current_model: "models/segmentation_checkpoint.pt"
+description: "Recorded settings and results for the study-area inventory and independent validation windows."
+inputs:
+  geometry_inventory: "repro_data/site_inventory/"
+  reference_annotations: "repro_data/reference_annotation/"
+  site_features: "repro_data/calibration/site_features.csv.gz"
+  ct_plane_records: "repro_data/calibration/planes465.csv.gz"
+  baseline_model: "repro_data/calibration/lightgbm_4feat_model.txt"
+  segmentation_checkpoint: "models/segmentation_checkpoint.pt"
+results:
+  site_summary: "results/site_volume_results.json"
+  fusion_manifest: "results/multiscale_fusion_manifest.json"
+  calibration_sensitivity: "results/calibration_sensitivity/"
 current_experiment:
   id: "EXP-DOM2-MAXDET1000-LOCALMASK-GROUND-SCALE196962-20261025"
-  status: "CURRENT_PAPER_RESULT"
   data_scope: "DOM2 inventory, DOM3 validation and two CT calibrations."
   scale_factor: 19.696184871503984
   2d_chain:
@@ -58,9 +51,4 @@ current_experiment:
     k: 2
     fully_correlated_geometry_u95_m3: 210.5154799108168
     fully_correlated_geometry_u95_relative: 0.20321961220986173
-    interpretation: "条件不确定度；不包含漏检/误检、埋藏地形、不可估对象选择偏差及未量化域迁移偏差。"
-evidence_levels:
-  VERIFIED_FROM_FILE: "数值或参数可由现有文件直接读取并与关联文件交叉核对。"
-  HISTORICAL_RECORD_ONLY: "只在旧日志、旧论文或旧输出中出现，不能覆盖当前结果。"
-  UNVERIFIED: "当前材料不能证明；不得写成已验证事实。"
-  PARTIAL: "部分可核验，但缺少独立测量或代表性验证。"
+    interpretation: "Conditional uncertainty excludes missed and false detections, hidden terrain, selection bias from ineligible fragments, and unquantified calibration-transfer bias."

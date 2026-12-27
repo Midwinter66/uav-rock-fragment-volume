@@ -58,11 +58,10 @@ class FusionWeights:
 class PipelineConfig:
     """Main configuration for the multi-scale rock detection pipeline.
 
-    Defaults reflect confirmed decisions:
-    * 3 scales (coarse / medium / fine)
-    * overlap = 20 %
-    * canonical mask = best mask (not union)
-    * thresholds = conservative
+    The generic defaults use three scales, 20% overlap and best-mask
+    consolidation. The study uses the explicit settings in
+    results/multiscale_fusion_manifest.json; use scripts/run_site_inference.py
+    to reproduce that configuration.
     """
 
     # ---- input data paths ----
@@ -89,9 +88,8 @@ class PipelineConfig:
     # ---- segmentation ----
     confidence_threshold: float = 0.25
     nms_iou_threshold: float = 0.70
-    # Explicitly keep the per-tile ceiling above the observed production
-    # density.  Ultralytics otherwise applies its implicit default of 300,
-    # which truncated dense coarse/medium tiles in the 2026-10-18 run.
+    # A 1,000-instance ceiling avoids the truncation observed with a
+    # 300-instance ceiling in dense study-area tiles.
     max_detections_per_tile: int = 1000
 
     # ---- fusion parameters ----
@@ -102,10 +100,8 @@ class PipelineConfig:
     centroid_sigma_px: float = 50.0  # pixels (0.5m at GSD=0.01), for Gaussian distance normalisation
 
     # ---- mask-overlap floor for declaring a "duplicate" ----
-    # 0.0 preserves historical behavior. The 2026-10-12 audit established
-    # the need for an overlap floor; the 2026-10-18 audit found that its
-    # historical overlap-window IoU was not true global mask IoU. New runs
-    # should explicitly select the duplicate_match_mode and revalidate.
+    # The legacy default uses overlap-window IoU, not full-mask IoU.
+    # The recorded study configuration uses a 0.30 global-mask IoU floor.
     min_merge_mask_iou: float = 0.0
 
     # ---- canonical mask strategy ----

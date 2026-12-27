@@ -121,27 +121,26 @@ The 21 new matches and 15 lost matches give a net gain of six. Unmatched candida
 
 ## Site measurements
 
-**Stages 1–2.** To rerun the full DOM, configure [MultiScaleRockDetectionPipeline](src/rockseg/pipeline.py) with the site DOM, checkpoint and [recorded fusion settings](results/multiscale_fusion_manifest.json). Call `run()` with a fresh output directory. The reference counts are 336,941 raw predictions, 205,447 within-scale instances and 113,082 final candidates. This is a Python API. The Figures 7–8 command only processes the three evaluation windows.
+**Stages 1–2.** Download [Study_DOM.zip, BlockB.laz and BlockY.laz](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-site-data). Extract the contents of `study_area/` into `data/study_site/` and put both LAZ files in `data/study_site/point_cloud/`. Keep the validation orthophoto separate. It is not an input to the regional volume estimates.
 
-Download [Study_DOM.zip, BlockB.laz and BlockY.laz](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-site-data). Extract the contents of study_area/ into data/study_site/ and place both LAZ files in data/study_site/point_cloud/. Keep Validation_DOM.zip separate. The validation orthophoto is not an input to the volume estimates.
-
-**Stages 3–4.** The [geometry script](src/volume_measurement/run_geometry_gate.py) reads these paths relative to the repository root:
-
-```text
-data/study_site/
-├── DOM.tif
-├── point_cloud/           BlockB.laz, BlockY.laz
-├── frozen_2d_inventory/   rock_instances.json, rock_masks.npz
-└── legacy_gate/           accepted_bbox.json, rejected_bbox.json
-```
-
-Use matching inventory IDs. The legacy labels support comparison with the earlier gate. Alternatively supply `--legacy-metrics` with an authorized CSV containing `instance_id` and `legacy_bbox_gate` (accepted or rejected). Use the paired model and test predictions from CT reconstruction.
+With the matching segmentation checkpoint available locally, inspect the study configuration and run the 2D pipeline:
 
 ```bash
-python src/volume_measurement/run_geometry_gate.py --model outputs/baseline/lightgbm_4feat_model.txt --model-test outputs/baseline/test_predictions_4feat.csv --output-dir outputs/site
+python scripts/run_site_inference.py --show-config
+python scripts/run_site_inference.py --output outputs/site_2d
 ```
 
-Check `outputs/site/instance_metrics.csv` and `outputs/site/summary.json`. Of 101,242 retained candidates, 69,433 met the criteria for surface integration. Excluded objects receive no volume. The aggregated [site summary](results/site_volume_results.json) cannot reconstruct the per-fragment feature table.
+The recorded results are 336,941 raw predictions, 205,447 within-scale instances and 113,082 consolidated candidates. The script uses the settings in [the fusion manifest](results/multiscale_fusion_manifest.json), not the generic pipeline defaults.
+
+**Stages 3–4.** To repeat the geometric measurements on the exact frozen masks, use the deposited inventory directly, without repeating segmentation or decompressing the archived JSON and CSV:
+
+```bash
+python src/volume_measurement/run_geometry_gate.py --inventory-dir repro_data/site_inventory --legacy-metrics repro_data/site_inventory/site_geometry.csv.gz --output-dir outputs/site
+```
+
+The default model and held-out prediction file are the bundled baseline LightGBM and its 69 CT test predictions. To use a newly reconstructed CT model, pass `--model outputs/baseline/lightgbm_4feat_model.txt --model-test outputs/baseline/test_predictions_4feat.csv`. The legacy labels are used only for comparison, not as new geometric measurements.
+
+Check `outputs/site/instance_metrics.csv` and `outputs/site/summary.json`. Of 101,242 retained candidates, 69,433 met the criteria for surface integration. Excluded objects receive no volume. The aggregate summary cannot reconstruct the per-fragment feature table. Use a fresh output directory and keep the deposited data unchanged.
 
 **Stages 5–6.** Use [calibration replay](#calibration-replay) with the separately prepared feature table. The baseline uncertainty calculation holds individual correction ratios fixed during geometric propagation. At 10 mm assumed vertical standard uncertainty, the 7.38% external CT residual proxy contributes 76.48 m³ in both correlation scenarios. With `k = 2`, the expanded uncertainties are 152.97 and 210.52 m³. These exclude unmeasured site transfer bias.
 

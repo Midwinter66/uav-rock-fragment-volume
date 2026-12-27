@@ -95,6 +95,10 @@ def main() -> None:
         for line in manifest.read_text(encoding="utf-8").splitlines():
             expected, path=line.split("  ",1)
             check("input checksum "+path,hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),expected)
+    inventory = ROOT / "repro_data/site_inventory"
+    for line in (inventory / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+        expected, path = line.split("  ", 1)
+        check("inventory checksum " + path, hashlib.sha256((inventory / path).read_bytes()).hexdigest(), expected)
     for i,(key,n,mean) in enumerate([("single",854,.805),("multi",860,.842)]):
         check(key+" hits",sum(r[key+"_detected"]=="True" for r in paired),n)
         check(key+" recall",round(float(rows[i]["recall"]),6),round(n/888,6))

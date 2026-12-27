@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import logging
 import math
@@ -30,7 +31,7 @@ import rasterio
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 
 from rockseg.validation_3d import PointCloudGridIndex  # noqa: E402
 from volume_measurement.shape_features import (  # noqa: E402
@@ -47,7 +48,7 @@ LAZ_PATHS = [
     ROOT / "data/study_site/point_cloud/BlockB.laz",
     ROOT / "data/study_site/point_cloud/BlockY.laz",
 ]
-MODEL_PATH = ROOT / "models/volume_correction/lightgbm_current.txt"
+MODEL_PATH = ROOT / "repro_data/calibration/lightgbm_4feat_model.txt"
 MODEL_TEST_PATH = ROOT / "results/ct_test_predictions.csv"
 OLD_GATE_DIR = ROOT / "data/study_site/legacy_gate"
 LEGACY_METRICS_PATH: Path | None = None
@@ -107,9 +108,25 @@ CSV_FIELDS = [
 ]
 
 
+def _instances_path() -> Path:
+    plain = SOURCE_DIR / "rock_instances.json"
+    compressed = SOURCE_DIR / "rock_instances.json.gz"
+    return plain if plain.is_file() or not compressed.is_file() else compressed
+
+
+def _open_text(path: Path):
+    opener = gzip.open if path.suffix == ".gz" else open
+    return opener(path, "rt", encoding="utf-8-sig", newline="")
+
+
+def _load_instances() -> list[dict[str, Any]]:
+    with _open_text(_instances_path()) as stream:
+        return json.load(stream)
+
+
 def _validate_inputs() -> None:
     required = [
-        SOURCE_DIR / "rock_instances.json",
+        _instances_path(),
         SOURCE_DIR / "rock_masks.npz",
         DOM_PATH,
         MODEL_PATH,
@@ -575,7 +592,7 @@ def _size_bin(fed: float) -> str:
 
 def _old_gate_sets() -> tuple[set[str], set[str]]:
     if LEGACY_METRICS_PATH is not None:
-        with LEGACY_METRICS_PATH.open("r", encoding="utf-8-sig", newline="") as stream:
+        with _open_text(LEGACY_METRICS_PATH) as stream:
             rows = list(csv.DictReader(stream))
         accepted = {str(row["instance_id"]) for row in rows if row.get("legacy_bbox_gate") == "accepted"}
         rejected = {str(row["instance_id"]) for row in rows if row.get("legacy_bbox_gate") == "rejected"}
@@ -590,10 +607,17 @@ def _old_gate_sets() -> tuple[set[str], set[str]]:
     )
 
 
+def _relative_name(path: Path) -> str:
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.name
+
+
 def _digest(path: Path) -> dict[str, Any]:
     st = path.stat()
     return {
-        "path": str(path.relative_to(ROOT)),
+        "path": _relative_name(path),
         "size_bytes": int(st.st_size),
         "modified_local": __import__("datetime").datetime.fromtimestamp(st.st_mtime).isoformat(),
     }
@@ -607,9 +631,7 @@ def run(output_dir: Path) -> None:
     else:
         output_dir.mkdir(parents=True)
 
-    instances = json.loads(
-        (SOURCE_DIR / "rock_instances.json").read_text(encoding="utf-8")
-    )
+    instances = _load_instances()
     if not instances:
         raise ValueError("Empty 2D instance list")
     ids = [str(x["instance_id"]) for x in instances]
@@ -657,14 +679,14 @@ def run(output_dir: Path) -> None:
         "method": "mask-interior surface + robust local plane from unmasked exterior points",
         "source_inventory": {
             "n_2d_instances": len(instances),
-            "frozen_2d_directory": str(SOURCE_DIR.relative_to(ROOT)),
+            "frozen_2d_directory": _relative_name(SOURCE_DIR),
             "dom_crs": dom_crs,
             "dom_width": dom_width,
             "dom_height": dom_height,
             "dom_gsd_m": GSD_M,
             "point_count": point_count,
             "point_cloud_files": [_digest(p) for p in LAZ_PATHS],
-            "instances_file": _digest(SOURCE_DIR / "rock_instances.json"),
+            "instances_file": _digest(_instances_path()),
             "masks_file": _digest(SOURCE_DIR / "rock_masks.npz"),
             "dom_file": _digest(DOM_PATH),
             "model_file": _digest(MODEL_PATH),
@@ -1025,14 +1047,20 @@ def run(output_dir: Path) -> None:
 
 
 def main() -> None:
-    global MODEL_PATH, MODEL_TEST_PATH, LEGACY_METRICS_PATH
-    parser = argparse.ArgumentParser()
+    global SOURCE_DIR, MODEL_PATH, MODEL_TEST_PATH, LEGACY_METRICS_PATH
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--inventory-dir",
+        type=Path,
+        default=SOURCE_DIR,
+        help="Directory containing rock_instances.json[.gz] and rock_masks.npz.",
+    )
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUT)
     parser.add_argument(
         "--model",
         type=Path,
         default=MODEL_PATH,
-        help="Four-feature LightGBM model. Defaults to the historical baseline model.",
+        help="Four-feature LightGBM model. Defaults to the bundled baseline model.",
     )
     parser.add_argument(
         "--model-test",
@@ -1044,9 +1072,10 @@ def main() -> None:
         "--legacy-metrics",
         type=Path,
         default=None,
-        help="Optional frozen instance_metrics.csv used only to recover legacy gate labels.",
+        help="CSV or CSV.GZ with instance_id and legacy_bbox_gate, used to recover the comparison labels.",
     )
     args = parser.parse_args()
+    SOURCE_DIR = args.inventory_dir.resolve()
     MODEL_PATH = args.model.resolve()
     MODEL_TEST_PATH = args.model_test.resolve()
     LEGACY_METRICS_PATH = args.legacy_metrics.resolve() if args.legacy_metrics else None

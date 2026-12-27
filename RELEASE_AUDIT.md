@@ -1,12 +1,11 @@
-# Release candidate audit
+# Reproducibility checks
 
-Aligned to the current manuscript on 2026-12-26. The original December 15 release and earlier evaluation remain in Git history.
+The repository contains the fixed result snapshot used in the manuscript, with the native-grid validation inputs, complete consolidated fragment inventory, geometric measurement records, and CT/site calibration inputs.
 
-- The reference annotation evaluation uses the native 1024 × 1024 grid: 888 references, 854/860 matches, 839 common matches, 21 gains and 15 losses, common-mask mean IoU 0.805013 → 0.841979.
-- Per-instance rows, FED-group table and three subarea results match the archived native-grid result; Figures 7–8 and the current manuscript use this evaluation.
-- The original derived calibration records, current baseline model and site-feature table are included, together with the three native validation crops and reference annotations.
-- The workflow illustration is the current approved Figure 1. Full original manuscript DOCX, author materials, credentials, old exploratory results, full raw scene and external training/model files are deliberately excluded.
+- Native annotation evaluation: 888 reference fragments, 854 single-scale matches, 860 multiscale matches, and 839 common matches. Mean mask IoU on the common subset is 0.805013 and 0.841979, respectively.
+- The three regional volume estimates are 1,512.12, 1,035.90 and 1,580.49 m³; the largest cumulative FED-distribution difference is 0.438 percentage points.
+- Dataset file checksums are in `repro_data/SHA256SUMS.txt` and `repro_data/site_inventory/SHA256SUMS`. The external CT dataset and field observation links are listed in [Data and model availability](DATA_AVAILABILITY.md).
 
-Verification: run `python scripts/verify_current_results.py` and the bundled-input calibration replay in [REPRODUCE.md](REPRODUCE.md). These are compact result checks and derived-data replay, not fresh full-scene inference or independent field-volume validation.
+Run `python scripts/verify_current_results.py` for the committed result and input checks. See [Reproduction guide](REPRODUCE.md) for the calibration replay and the full inference and geometry entry points.
 
-The study author confirmed data sharing; code/data reuse terms, separate full-scene deposit, final persistent identifier and public/reviewer access still need to be set. Existing repository visibility is retained.
+The snapshot check and calibration replay do not repeat whole-scene neural network inference or reconstruct raw surfaces. Neither provides an independent field-volume reference.
