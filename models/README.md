@@ -1,5 +1,7 @@
 # Model files
 
-The YOLO11m-seg checkpoint is separate from the code repository. The `segmentation_checkpoint.sha256` file records the exact checkpoint hash. Confirm the applicable model and training-source distribution terms before publishing that checkpoint; supply it locally at `models/segmentation_checkpoint.pt` to repeat inference.
+The exact YOLO11m-seg checkpoint used for the study inventory is being prepared for separate distribution under GNU AGPL v3. The [SHA-256](segmentation_checkpoint.sha256) records the verified checkpoint hash. Once available, place it locally at models/segmentation_checkpoint.pt and verify the checksum before use.
+
+The training settings recorded in the checkpoint are Ultralytics 8.4.40, image size 1024, 100 epochs, batch size 1, SGD, seed 0, mosaic 0.5 and close_mosaic 10. The training images and labels are not bundled; the original training split has not been independently reconstructed here.
 
 The four-feature baseline LightGBM model from the current, scaled CT split is bundled at [repro_data/calibration/lightgbm_4feat_model.txt](../repro_data/calibration/lightgbm_4feat_model.txt). The shift-trained model is refitted by [calibration replay](../scripts/replay_calibration.py).

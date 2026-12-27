@@ -79,6 +79,6 @@ It checks reported values against bundled tables and recomputes selected statist
 
 ## Access and citation
 
-Download the [study and validation orthophotos and both registered point-cloud blocks](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-site-data) from GitHub Releases. These field data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The repository includes the [full derived inventory](repro_data/site_inventory/), validation annotations, CT-derived calibration inputs and analysis results. The [original CT meshes](https://doi.org/10.5281/zenodo.14850374) are available from Zenodo. See the [data inventory](DATA_AVAILABILITY.md) for input requirements and the [license notes](LICENSE_STATUS.md) for terms. The external training imagery and segmentation checkpoint are not included.
+The repository includes the [full derived inventory](repro_data/site_inventory/), validation annotations, CT-derived calibration inputs and analysis results. The former global-coordinate field-data download has been withdrawn; a local-coordinate replacement is being prepared. The exact segmentation checkpoint is prepared separately and is not yet available for download. The [original CT meshes](https://doi.org/10.5281/zenodo.14850374) are available from Zenodo. See the [data inventory](DATA_AVAILABILITY.md) and [license notes](LICENSE_STATUS.md).
 
 When referring to these results, use the manuscript title above and record the Git commit used for the analysis.

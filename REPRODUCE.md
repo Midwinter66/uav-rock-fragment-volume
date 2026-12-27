@@ -121,7 +121,7 @@ The 21 new matches and 15 lost matches give a net gain of six. Unmatched candida
 
 ## Site measurements
 
-**Stages 1–2.** Download [Study_DOM.zip, BlockB.laz and BlockY.laz](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-site-data). Extract the contents of `study_area/` into `data/study_site/` and put both LAZ files in `data/study_site/point_cloud/`. Keep the validation orthophoto separate. It is not an input to the regional volume estimates.
+**Stages 1–2.** The local-coordinate field observations are pending release. When available, extract the contents of Study_DOM.zip (study_area/) into data/study_site/ and place both LAZ files in data/study_site/point_cloud/. Keep the validation orthophoto separate. The original-georeferenced download has been withdrawn. The current bundled inventory and derived calibration records support the snapshot and replay checks without those files.
 
 With the matching segmentation checkpoint available locally, inspect the study configuration and run the 2D pipeline:
 

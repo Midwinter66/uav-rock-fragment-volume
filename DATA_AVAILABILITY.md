@@ -1,6 +1,6 @@
 # Data and model availability
 
-Download the [field observations](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-site-data) from GitHub Releases. The [analysis snapshot](https://github.com/Midwinter66/uav-rock-fragment-volume/tree/e8c58c91ed21e8bf3f27795e62a43050c569813f) contains the study code and derived records.
+The original-georeferenced field-data download has been withdrawn. A replacement local-coordinate dataset is being prepared; it is not yet publicly available. The [analysis snapshot](https://github.com/Midwinter66/uav-rock-fragment-volume/tree/e8c58c91ed21e8bf3f27795e62a43050c569813f) contains the study code and derived records.
 
 ## Included in the current repository
 
@@ -16,9 +16,9 @@ See [input details and checksums](repro_data/README.md) and [reproduction instru
 
 | Item | Access / current status |
 |---|---|
-| Study and validation orthophotos and registered study-area point cloud | [Release v1.0.0-site-data](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-site-data): Study_DOM.zip, Validation_DOM.zip, BlockB.laz, BlockY.laz and SHA256SUMS.txt. |
+| Study and validation orthophotos and registered study-area point cloud | Local-coordinate release pending. Study DOM and both LAZ blocks will share one metre-based Cartesian frame; validation DOM will use a separate local frame. No geographic CRS or original location metadata will be distributed. |
 | Full 113,082-row candidate inventory, mask arrays and other derived geometry records | Included in [site_inventory](repro_data/site_inventory/README.md), with checksums; the 69,433-row final calibration subset is separate. |
-| UAV training images, labels and segmentation checkpoint | Not bundled here. Confirm applicable third-party training-source and model distribution terms and archive separately. The checkpoint checksum is recorded. |
+| UAV training images and labels; segmentation checkpoint | Training imagery and labels are not bundled. The exact YOLO11m-seg checkpoint is prepared for separate AGPL-3.0 distribution; download is pending. See [model notes](models/README.md). |
 | External CT meshes (L01 and T01) | Original dataset: Čapek, D. (2025), [3D shape models of meteoroid and terrestrial rock fragments (OBJ format), v1.0](https://doi.org/10.5281/zenodo.14850374), Zenodo, CC BY 4.0. Download original files from the source repository; the derived records in this repository were reconstructed from the selected meshes with the paper's scaling and grid settings. |
 
-Keep the two orthophotos in separate directories. Only the study area has a corresponding volume inventory. The validation area supplies the three annotated windows. Verify downloads against SHA256SUMS.txt. The four field data downloads are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [license notes](LICENSE_STATUS.md).
+Keep the two orthophotos in separate directories. Only the study area has a corresponding volume inventory. The validation area supplies the three annotated windows. The deposited derived records and calibration replay remain available. See [license notes](LICENSE_STATUS.md).

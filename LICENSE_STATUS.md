@@ -1,7 +1,9 @@
 # License status
 
-The two orthophotos and two point-cloud blocks in [RockSeg field data v1.0.0](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-site-data) are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the RockSeg project, link to the release and the license, and indicate any modifications. This data grant does not license code, model weights or third-party materials. No separate software license is granted here.
+The repository's source code (src/, scripts/ and associated configuration) is licensed under the GNU Affero General Public License, version 3 (see [LICENSE](LICENSE)). The exact YOLO11m-seg checkpoint is prepared for separate distribution under the same license; it is not yet downloadable. See [model notes](models/README.md).
+
+The previous original-coordinate field-data download was withdrawn. A replacement containing only relative local metric coordinates is being prepared for author-approved publication. Withdrawal does not revoke any rights already granted to previous recipients under CC BY 4.0. The software license does not license the field data, external training imagery, labels, manuscript figures, or third-party data; their applicable terms are separate.
 
 Original external CT meshes are distributed by their creator, David Čapek, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) at [Zenodo record 14850374](https://zenodo.org/records/14850374). Attribute that source when using its meshes or the reconstructed CT-derived records. This does not change the original dataset's terms.
 
-Confirm the applicable third-party UAV training-source and segmentation-model redistribution terms before distributing any external training assets or segmentation weights. The baseline LightGBM model and derived calibration inputs bundled here are generated study outputs.
+The baseline LightGBM model and derived calibration inputs bundled here are generated study outputs. The original UAV training images and labels are not bundled.
