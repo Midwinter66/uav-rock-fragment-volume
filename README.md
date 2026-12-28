@@ -2,6 +2,8 @@
 
 **Physical-Scale-Driven 2D–3D Measurement of Rock Fragment Size Distributions and Conditional Volumes in Blast Muckpiles**
 
+This repository contains the code accompanying the manuscript “Physical-Scale-Driven 2D–3D Measurement of Rock Fragment Size Distributions and Conditional Volumes in Blast Muckpiles”, prepared for double-anonymized peer review.
+
 RockSeg measures exposed rock fragments from UAV orthophotos and registered point clouds. It combines multiscale instance segmentation, mask consolidation, local surface integration and CT-based volume calibration.
 
 [Data and models](#data-and-models) · [Quick start](#quick-start) · [Results](#results) · [Reproduction guide](REPRODUCE.md) · [Paper-to-code map](docs/PAPER_TO_CODE.md)
@@ -19,7 +21,7 @@ RockSeg measures exposed rock fragments from UAV orthophotos and registered poin
 | CT calibration inputs and model | [Derived features, plane shifts and baseline model](repro_data/calibration/) |
 | Original external CT meshes | [Zenodo dataset](https://doi.org/10.5281/zenodo.14850374) |
 
-The field data are available in local metric coordinates under CC BY 4.0. The original geographic-coordinate download has been withdrawn. See [license notes](LICENSE_STATUS.md) for the separate software, model and data terms.
+The field data are available in local metric coordinates under CC BY 4.0. Field-data links in older code snapshots are obsolete. Use the local-coordinate release linked above. See [license notes](LICENSE_STATUS.md) for the separate software, model and data terms.
 
 ## Quick start
 

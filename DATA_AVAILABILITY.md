@@ -1,5 +1,7 @@
 # Data and model availability
 
+Field-data links in older code snapshots are obsolete. Use the [local-coordinate field-data release](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-local-field-data) listed below.
+
 The original-georeferenced field-data download has been withdrawn. The replacement [local-coordinate field dataset](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-local-field-data) is publicly available under CC BY 4.0. Verify the downloaded files against the [SHA-256 manifest](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/download/v1.0.0-local-field-data/SHA256SUMS.txt). The [analysis snapshot](https://github.com/Midwinter66/uav-rock-fragment-volume/tree/e8c58c91ed21e8bf3f27795e62a43050c569813f) contains the study code and derived records.
 
 ## Included in the current repository
