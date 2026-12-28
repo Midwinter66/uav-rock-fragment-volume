@@ -8,7 +8,7 @@ RockSeg measures exposed rock fragments from UAV orthophotos and registered poin
 
 [Data and models](#data-and-models) · [Quick start](#quick-start) · [Results](#results) · [Reproduction guide](REPRODUCE.md) · [Paper-to-code map](docs/PAPER_TO_CODE.md)
 
-![Measurement workflow using UAV images, point clouds and external CT meshes](https://raw.githubusercontent.com/Midwinter66/uav-rock-fragment-volume/e161a8285fe94bdfb94b6c613c3f723a7612c44a/docs/assets/workflow_overview.png)
+![Measurement workflow using UAV images, point clouds and external CT meshes](https://raw.githubusercontent.com/Midwinter66/uav-rock-fragment-volume/58ac38789932320eb2dedffc898d85b3e01df761/docs/assets/workflow_overview.png)
 
 ## Data and models
 
