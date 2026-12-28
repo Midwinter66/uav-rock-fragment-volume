@@ -15,11 +15,14 @@ RockSeg measures exposed rock fragments from UAV orthophotos and registered poin
 | Resource | Access |
 |---|---|
 | Field orthophotos and registered point clouds | [Local-coordinate field dataset](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-local-field-data) · [SHA-256 manifest](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/download/v1.0.0-local-field-data/SHA256SUMS.txt) |
+| UAV segmentation training dataset | [Download the ZIP](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/download/v1.0.0-uav-training-data/RockSeg_UAV_Training_Dataset.zip) · [Training instructions](REPRODUCE.md#retrain-the-uav-segmentation-model) |
 | Segmentation checkpoint | [Download YOLO11m-seg weights](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-segmentation-model) · [SHA-256](models/segmentation_checkpoint.sha256) |
 | Validation crops and reference masks | [Three annotated windows](repro_data/reference_annotation/) |
 | Consolidated site inventory | [113,082 candidate fragments and geometric measurements](repro_data/site_inventory/) |
 | CT calibration inputs and model | [Derived features, plane shifts and baseline model](repro_data/calibration/) |
 | Original external CT meshes | [Zenodo dataset](https://doi.org/10.5281/zenodo.14850374) |
+
+The training ZIP contains 10 source UAV photographs with identifying metadata removed, 39 training tiles, 7 training-time validation tiles, and matching YOLO polygon labels. Use the source photographs and the included mapping to trace each tile to its source. To retrain the model, use the existing tile and label splits with the bundled configuration. The three annotated field windows listed separately above are used for the manuscript's segmentation evaluation.
 
 The field data are available in local metric coordinates under CC BY 4.0. Field-data links in older code snapshots are obsolete. Use the local-coordinate release linked above. See [license notes](LICENSE_STATUS.md) for the separate software, model and data terms.
 

@@ -7,6 +7,7 @@ Start in the repository root. Choose the question you want to check. The three a
 | Check the reported numbers | Repository and Python standard library | [Snapshot check](#snapshot-check) |
 | Reproduce the three volume estimates and FED curves | Bundled compressed CSVs and baseline model | [Calibration replay](#calibration-replay) |
 | Rebuild CT training records | Original meshes and the rock-level split | [CT reconstruction](#ct-reconstruction) |
+| Retrain the UAV segmentation model | Released training and validation tiles, polygon labels and training configuration | [UAV segmentation training](#retrain-the-uav-segmentation-model) |
 | Repeat the mask comparison | Bundled three labelled windows and separately supplied segmentation weights | [Figures 7–8](#figures-78) |
 | Rebuild site measurements | Site DOM, point clouds, inventory, gate labels and calibration files | [Site measurements](#site-measurements) |
 
@@ -46,6 +47,28 @@ export PYTHONPATH="$PWD/src"
 ```
 
 Record the commit and installed versions when comparing runs. The perturbation replay used LightGBM 4.7.0. The dependency ranges allow other versions.
+
+## Retrain the UAV segmentation model
+
+Download and extract the [UAV segmentation training dataset](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/download/v1.0.0-uav-training-data/RockSeg_UAV_Training_Dataset.zip). Its SHA-256 is `bf7b6af3bf0e387bfd99ecd591656755faf542359a4488f89ca3dddc4cd2ef07`, also listed on the [release page](https://github.com/Midwinter66/uav-rock-fragment-volume/releases/tag/v1.0.0-uav-training-data).
+
+| Path in the extracted ZIP | Use |
+|---|---|
+| `source_images/` and `source_mapping.csv` | Inspect the 10 source photographs and trace each tile and label to its source photograph. The training script reads the tiles directly. |
+| `images/train/` and `labels/train/` | Train on the 39 image tiles and their corresponding YOLO segmentation labels. |
+| `images/val/` and `labels/val/` | Run the training-time validation on the 7 image tiles and their corresponding labels. |
+| `data.yaml`, `train_config.yaml` and `train.py` | Define the relative dataset paths, model training settings and training entry point. |
+
+Each label file shares its base name with the image in the same split. It contains one row per rock polygon, with class `0` followed by normalized vertex coordinates. The tiles are 1280 × 1280 pixels and the training input size is 1024 × 1024 pixels. Four source photographs contributed tiles to both splits. The 7 validation tiles are used during model training. For evaluation on the three independently annotated field windows, use [Figures 7–8](#figures-78).
+
+Run the following from the **extracted dataset folder** in a Python environment with PyTorch configured for your hardware:
+
+```bash
+python -m pip install ultralytics==8.4.40
+python train.py
+```
+
+`train.py` starts from Ultralytics' pretrained `yolo11m-seg.pt`. To replay the manuscript's inference and evaluation with the released trained model, use the separately published checkpoint linked in [Figures 7–8](#figures-78).
 
 ## Calibration replay
 
